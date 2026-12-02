@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Yönetim · Panelo</title><link rel="stylesheet" th:href="@{/css/panelo.css}"></head>
+<body><div th:replace="fragments :: header"></div><main>
+<div class="page-title"><p class="eyebrow">YÖNETİM</p><h1>İçerik yönetimi</h1></div>
+<section class="two-col"><div>
+<h2>Yeni seri ekle</h2><form method="post" action="/admin/series" class="admin-form">
+<input name="title" placeholder="Seri adı" required><input name="originalTitle" placeholder="Özgün adı">
+<textarea name="description" placeholder="Açıklama"></textarea>
+<select name="schoolId"><option th:each="school : ${schools}" th:value="${school.school_id}" th:text="${school.name}"></option></select>
+<select name="publisherId"><option value="">Yayınevi yok</option><option th:each="publisher : ${publishers}" th:value="${publisher.publisher_id}" th:text="${publisher.name}"></option></select>
+<select name="status"><option value="ongoing">Ongoing</option><option value="completed">Completed</option><option value="hiatus">Hiatus</option><option value="cancelled">Cancelled</option></select>
+<input name="startYear" type="number" placeholder="Başlangıç yılı"><input name="endYear" type="number" placeholder="Bitiş yılı">
+<select name="readingDirection"><option value="LTR">LTR</option><option value="RTL">RTL</option><option value="VERTICAL">VERTICAL</option></select>
+<select name="ageRating"><option value="all">All</option><option value="teen">Teen</option><option value="mature">Mature</option></select>
+<input name="coverPath" placeholder="Kapak yolu veya URL"><input name="chapterCount" type="number" placeholder="Bölüm sayısı"><input name="volumeCount" type="number" placeholder="Cilt sayısı">
+<button>Ekle</button></form>
+</div><aside><h2>Yeni bölüm ekle</h2><form method="post" action="/admin/chapters" class="admin-form">
+<select name="seriesId"><option th:each="s : ${series}" th:value="${s.series_id}" th:text="${s.title}"></option></select>
+<input name="chapterNumber" type="number" step="0.1" placeholder="Bölüm numarası" required><input name="languageCode" maxlength="2" value="TR"><input name="title" placeholder="Bölüm adı"><input name="pageCount" type="number" placeholder="Sayfa sayısı"><button>Bölüm ekle</button></form></aside></section>
+<h2>Seriler</h2><table><thead><tr><th>Seri</th><th>Ekol</th><th>Durum</th><th>Puan</th><th th:if="${session.role == 'admin'}">Sil</th></tr></thead><tbody><tr th:each="s : ${series}"><td th:text="${s.title}"></td><td th:text="${s.school_name}"></td><td th:text="${s.status}"></td><td th:text="${s.avg_rating ?: '-'}"></td><td th:if="${session.role == 'admin'}"><a th:href="@{/admin/series/{id}/edit(id=${s.series_id})}">Düzenle</a><form method="post" th:action="@{/admin/series/{id}/delete(id=${s.series_id})}" onsubmit="return confirm('Seri silinsin mi?')"><button class="danger">Sil</button></form></td></tr></tbody></table>
+
+<h2 th:if="${session.role == 'admin'}">Kullanıcı moderasyonu</h2>
+<table th:if="${session.role == 'admin'}"><thead><tr><th>Kullanıcı</th><th>E-posta</th><th>Rol</th><th>Aktif</th><th>İşlem</th></tr></thead><tbody>
+<tr th:each="u : ${users}"><td th:text="${u.username}"></td><td th:text="${u.email}"></td>
+<td><form method="post" th:action="@{/admin/users/{id}/role(id=${u.user_id})}"><select name="roleId"><option value="1" th:selected="${u.role_id == 1}">Admin</option><option value="2" th:selected="${u.role_id == 2}">Editor</option><option value="3" th:selected="${u.role_id == 3}">Reader</option></select><button>Kaydet</button></form></td>
+<td th:text="${u.is_active ? 'Evet' : 'Hayır'}"></td>
+<td><form method="post" th:action="@{/admin/users/{id}/active(id=${u.user_id})}"><input type="hidden" name="active" th:value="${!u.is_active}"><button th:text="${u.is_active ? 'Pasifleştir' : 'Aktifleştir'}"></button></form></td></tr>
+</tbody></table>
+
+<h2 th:if="${session.role == 'admin'}">Yorum moderasyonu</h2>
+<table th:if="${session.role == 'admin'}"><thead><tr><th>Kullanıcı</th><th>Seri</th><th>Puan</th><th>Yorum</th><th>Sil</th></tr></thead><tbody>
+<tr th:each="r : ${moderationReviews}"><td th:text="${r.username}"></td><td th:text="${r.title}"></td><td th:text="${r.rating}"></td><td th:text="${r.comment}"></td><td><form method="post" th:action="@{/admin/reviews/{id}/delete(id=${r.review_id})}"><button class="danger">Sil</button></form></td></tr>
+</tbody></table>
+
+<h2>Yayınevi / Yazar / Tür / Ekol ekle</h2>
+<section class="lookup-grid">
+<form method="post" action="/admin/publishers" class="admin-form"><h3>Yayınevi</h3><input name="name" placeholder="Yayınevi adı" required><input name="foundedYear" type="number" placeholder="Kuruluş yılı"><input name="website" placeholder="Web sitesi"><button>Ekle</button></form>
+<form method="post" action="/admin/creators" class="admin-form"><h3>Yazar/çizer</h3><input name="fullName" placeholder="Ad soyad" required><textarea name="bio" placeholder="Biyografi"></textarea><button>Ekle</button></form>
+<form method="post" action="/admin/genres" class="admin-form"><h3>Tür</h3><input name="name" placeholder="Tür adı" required><button>Ekle</button></form>
+<form method="post" action="/admin/schools" class="admin-form"><h3>Ekol</h3><input name="name" placeholder="Ekol adı" required><select name="direction"><option value="LTR">LTR</option><option value="RTL">RTL</option><option value="VERTICAL">VERTICAL</option></select><button>Ekle</button></form>
+</section>
+</main></body></html>

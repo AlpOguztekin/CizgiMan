@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Seriler · Panelo</title>
+    <link rel="stylesheet" th:href="@{/css/panelo.css}">
+</head>
+
+<body>
+    <div th:replace="fragments :: header"></div>
+    <main>
+        <div class="page-title">
+            <p class="eyebrow">KATALOG</p>
+            <h1>Serileri keşfet</h1>
+        </div>
+        <form action="/series" class="catalog-controls">
+            <input name="q" th:value="${query}" placeholder="Başlığa göre ara">
+            <label for="sort-select">Sıralama</label>
+            <select id="sort-select" name="sort">
+                <option value="title" th:selected="${sort == 'title'}">Ada göre</option>
+                <option value="rating" th:selected="${sort == 'rating'}">Puana göre</option>
+                <option value="newest" th:selected="${sort == 'newest'}">Yeniliklere göre</option>
+                <option value="chapters" th:selected="${sort == 'chapters'}">Bölüm sayısına göre</option>
+            </select>
+            <button>Ara</button>
+        </form>
+        <div class="grid">
+            <article class="card" th:each="s : ${series}">
+                <a th:href="@{/series/{id}(id=${s.series_id})}">
+                    <div class="cover">
+                        <img th:if="${s.cover_path != null and s.cover_path != ''}" th:src="${s.cover_path}"
+                            th:alt="${s.title}" class="cover-image">
+                        <span th:if="${s.cover_path == null or s.cover_path == ''}" th:text="${s.title.substring(0,1)}">
+                        </span>
+                    </div>
+                    <h3 th:text="${s.title}"></h3>
+                    <p th:text="${s.school_name} + ' · ' + ${s.status}"></p>
+                </a>
+            </article>
+        </div>
+    </main>
+</body>
+
+</html>
