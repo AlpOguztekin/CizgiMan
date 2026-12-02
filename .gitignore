@@ -1,4 +1,9 @@
-﻿__pycache__/
-*.pyc
-.env
+target/
 .vscode/
+*.class
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+/tmp/panelo_load/
+
