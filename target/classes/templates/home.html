@@ -1,5 +1,0 @@
-<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Panelo</title><link rel="stylesheet" th:href="@{/css/panelo.css}"></head><body>
-<div th:replace="fragments :: header"></div><main>
-<section class="hero"><p class="eyebrow">ÇİZGİ ROMAN EVRENİNİ KEŞFET</p><h1>Bir sonraki dünya<br><em>burada başlıyor.</em></h1><form action="/series" class="search"><input name="q" placeholder="Seri, manga veya manhwa ara..."><button>Ara</button></form></section>
-<section><div class="section-head"><h2>Öne çıkan seriler</h2><a href="/series">Tümünü gör →</a></div><div class="grid"><article class="card" th:each="s : ${series}"><a th:href="@{/series/{id}(id=${s.series_id})}"><div class="cover"><img th:if="${s.cover_path != null and s.cover_path != ''}" th:src="${s.cover_path}" th:alt="${s.title}" class="cover-image"><span th:if="${s.cover_path == null or s.cover_path == ''}" th:text="${s.title.substring(0,1)}"></span></div><h3 th:text="${s.title}"></h3><p th:text="${s.school_name} + ' · ' + ${s.avg_rating ?: '0'} + ' / 10'"></p></a></article></div></section>
-</main></body></html>

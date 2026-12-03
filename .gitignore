@@ -1,6 +1,7 @@
 target/
 .vscode/
 *.class
+*.lst
 *.log
 *.tmp
 .DS_Store
