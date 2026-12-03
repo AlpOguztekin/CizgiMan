@@ -3,8 +3,20 @@
 <head><meta charset="UTF-8"><title>Yönetim · Panelo</title><link rel="stylesheet" th:href="@{/css/panelo.css}"></head>
 <body><div th:replace="fragments :: header"></div><main>
 <div class="page-title"><p class="eyebrow">YÖNETİM</p><h1>İçerik yönetimi</h1></div>
-<section class="two-col"><div>
-<h2>Yeni seri ekle</h2><form method="post" action="/admin/series" class="admin-form">
+
+<nav class="admin-tabs" role="tablist" aria-label="Yönetim bölümleri">
+<button type="button" role="tab" id="tab-series-create" aria-controls="panel-series-create" data-tab="series-create">Yeni seri ekleme</button>
+<button type="button" role="tab" id="tab-chapter-create" aria-controls="panel-chapter-create" data-tab="chapter-create">Yeni bölüm ekleme</button>
+<button type="button" role="tab" id="tab-volume-create" aria-controls="panel-volume-create" data-tab="volume-create">Yeni cilt ekleme</button>
+<button type="button" role="tab" id="tab-series" aria-controls="panel-series" data-tab="series">Seriler</button>
+<button th:if="${session.role == 'admin'}" type="button" role="tab" id="tab-users" aria-controls="panel-users" data-tab="users">Kullanıcılar</button>
+<button th:if="${session.role == 'admin'}" type="button" role="tab" id="tab-reviews" aria-controls="panel-reviews" data-tab="reviews">Yorumlar</button>
+<button type="button" role="tab" id="tab-lookups" aria-controls="panel-lookups" data-tab="lookups">Referans verileri</button>
+</nav>
+
+<section id="panel-series-create" class="admin-tab-panel" role="tabpanel" aria-labelledby="tab-series-create" data-panel="series-create">
+<h2>Yeni seri ekle</h2>
+<form method="post" action="/admin/series" class="admin-form">
 <input name="title" placeholder="Seri adı" required><input name="originalTitle" placeholder="Özgün adı">
 <textarea name="description" placeholder="Açıklama"></textarea>
 <select name="schoolId"><option th:each="school : ${schools}" th:value="${school.school_id}" th:text="${school.name}"></option></select>
@@ -15,24 +27,66 @@
 <select name="ageRating"><option value="all">All</option><option value="teen">Teen</option><option value="mature">Mature</option></select>
 <input name="coverPath" placeholder="Kapak yolu veya URL"><input name="chapterCount" type="number" placeholder="Bölüm sayısı"><input name="volumeCount" type="number" placeholder="Cilt sayısı">
 <button>Ekle</button></form>
-</div><aside><h2>Yeni bölüm ekle</h2><form method="post" action="/admin/chapters" class="admin-form">
-<select name="seriesId"><option th:each="s : ${series}" th:value="${s.series_id}" th:text="${s.title}"></option></select>
-<input name="chapterNumber" type="number" step="0.1" placeholder="Bölüm numarası" required><input name="languageCode" maxlength="2" value="TR"><input name="title" placeholder="Bölüm adı"><input name="pageCount" type="number" placeholder="Sayfa sayısı"><button>Bölüm ekle</button></form></aside></section>
-<h2>Seriler</h2><table><thead><tr><th>Seri</th><th>Ekol</th><th>Durum</th><th>Puan</th><th th:if="${session.role == 'admin'}">Sil</th></tr></thead><tbody><tr th:each="s : ${series}"><td th:text="${s.title}"></td><td th:text="${s.school_name}"></td><td th:text="${s.status}"></td><td th:text="${s.avg_rating ?: '-'}"></td><td th:if="${session.role == 'admin'}"><a th:href="@{/admin/series/{id}/edit(id=${s.series_id})}">Düzenle</a><form method="post" th:action="@{/admin/series/{id}/delete(id=${s.series_id})}" onsubmit="return confirm('Seri silinsin mi?')"><button class="danger">Sil</button></form></td></tr></tbody></table>
+</section>
 
-<h2 th:if="${session.role == 'admin'}">Kullanıcı moderasyonu</h2>
-<table th:if="${session.role == 'admin'}"><thead><tr><th>Kullanıcı</th><th>E-posta</th><th>Rol</th><th>Aktif</th><th>İşlem</th></tr></thead><tbody>
+<section id="panel-chapter-create" class="admin-tab-panel" role="tabpanel" aria-labelledby="tab-chapter-create" data-panel="chapter-create" hidden>
+<h2>Yeni bölüm ekle</h2>
+<form method="post" action="/admin/chapters" class="admin-form">
+<label>Seri adıyla ara<input class="series-search" type="search" autocomplete="off" placeholder="En az 2 karakter yazın" required aria-label="Bölüm eklenecek seriyi ara"></label>
+<select name="seriesId" required data-series-select aria-label="Bölüm eklenecek seri"><option value="">Önce seri arayın</option></select>
+<p class="series-search-status" aria-live="polite"></p>
+<input name="chapterNumber" type="number" step="0.1" placeholder="Bölüm numarası" required><input name="languageCode" maxlength="2" value="TR"><input name="title" placeholder="Bölüm adı"><input name="pageCount" type="number" placeholder="Sayfa sayısı"><button>Bölüm ekle</button></form>
+</section>
+
+<section id="panel-volume-create" class="admin-tab-panel" role="tabpanel" aria-labelledby="tab-volume-create" data-panel="volume-create" hidden>
+<h2>Yeni cilt ekle</h2>
+<form method="post" action="/admin/volumes" class="admin-form">
+<label>Seri adıyla ara<input class="series-search" type="search" autocomplete="off" placeholder="En az 2 karakter yazın" required aria-label="Cilt eklenecek seriyi ara"></label>
+<select name="seriesId" required data-series-select aria-label="Cilt eklenecek seri"><option value="">Önce seri arayın</option></select>
+<p class="series-search-status" aria-live="polite"></p>
+<input name="volumeNumber" type="number" min="1" placeholder="Cilt numarası" required>
+<input name="title" placeholder="Cilt adı"><button>Cilt ekle</button></form>
+</section>
+
+<section id="panel-series" class="admin-tab-panel" role="tabpanel" aria-labelledby="tab-series" data-panel="series" hidden>
+<h2>Seriler</h2>
+<table><thead><tr><th>Seri</th><th>Ekol</th><th>Durum</th><th>Puan</th><th th:if="${session.role == 'admin'}">İşlem</th></tr></thead><tbody>
+<tr th:each="s : ${series}"><td th:text="${s.title}"></td><td th:text="${s.school_name}"></td><td th:text="${s.status}"></td><td th:text="${s.avg_rating ?: '-'}"></td>
+<td th:if="${session.role == 'admin'}"><a th:href="@{/admin/series/{id}/edit(id=${s.series_id})}">Düzenle</a><form method="post" th:action="@{/admin/series/{id}/delete(id=${s.series_id})}" onsubmit="return confirm('Seri silinsin mi?')"><button class="danger">Sil</button></form></td></tr>
+<tr th:if="${#lists.isEmpty(series)}"><td colspan="5">Gösterilecek seri yok.</td></tr>
+</tbody></table>
+<nav class="admin-pagination" aria-label="Seri sayfaları">
+<a th:if="${seriesPage > 0}" th:href="@{/admin(tab='series',seriesPage=${seriesPage - 1})}">Önceki</a><span th:text="|Sayfa ${seriesPage + 1}|"></span>
+<a th:if="${seriesHasNext}" th:href="@{/admin(tab='series',seriesPage=${seriesPage + 1})}">Sonraki</a>
+</nav>
+</section>
+
+<section th:if="${session.role == 'admin'}" id="panel-users" class="admin-tab-panel" role="tabpanel" aria-labelledby="tab-users" data-panel="users" hidden>
+<h2>Kullanıcı moderasyonu</h2>
+<table><thead><tr><th>Kullanıcı</th><th>E-posta</th><th>Rol</th><th>Aktif</th><th>İşlem</th></tr></thead><tbody>
 <tr th:each="u : ${users}"><td th:text="${u.username}"></td><td th:text="${u.email}"></td>
 <td><form method="post" th:action="@{/admin/users/{id}/role(id=${u.user_id})}"><select name="roleId"><option value="1" th:selected="${u.role_id == 1}">Admin</option><option value="2" th:selected="${u.role_id == 2}">Editor</option><option value="3" th:selected="${u.role_id == 3}">Reader</option></select><button>Kaydet</button></form></td>
 <td th:text="${u.is_active ? 'Evet' : 'Hayır'}"></td>
 <td><form method="post" th:action="@{/admin/users/{id}/active(id=${u.user_id})}"><input type="hidden" name="active" th:value="${!u.is_active}"><button th:text="${u.is_active ? 'Pasifleştir' : 'Aktifleştir'}"></button></form></td></tr>
 </tbody></table>
+<nav class="admin-pagination" aria-label="Kullanıcı sayfaları">
+<a th:if="${usersPage > 0}" th:href="@{/admin(tab='users',usersPage=${usersPage - 1})}">Önceki</a><span th:text="|Sayfa ${usersPage + 1}|"></span>
+<a th:if="${usersHasNext}" th:href="@{/admin(tab='users',usersPage=${usersPage + 1})}">Sonraki</a>
+</nav>
+</section>
 
-<h2 th:if="${session.role == 'admin'}">Yorum moderasyonu</h2>
-<table th:if="${session.role == 'admin'}"><thead><tr><th>Kullanıcı</th><th>Seri</th><th>Puan</th><th>Yorum</th><th>Sil</th></tr></thead><tbody>
+<section th:if="${session.role == 'admin'}" id="panel-reviews" class="admin-tab-panel" role="tabpanel" aria-labelledby="tab-reviews" data-panel="reviews" hidden>
+<h2>Yorum moderasyonu</h2>
+<table><thead><tr><th>Kullanıcı</th><th>Seri</th><th>Puan</th><th>Yorum</th><th>Sil</th></tr></thead><tbody>
 <tr th:each="r : ${moderationReviews}"><td th:text="${r.username}"></td><td th:text="${r.title}"></td><td th:text="${r.rating}"></td><td th:text="${r.comment}"></td><td><form method="post" th:action="@{/admin/reviews/{id}/delete(id=${r.review_id})}"><button class="danger">Sil</button></form></td></tr>
 </tbody></table>
+<nav class="admin-pagination" aria-label="Yorum sayfaları">
+<a th:if="${moderationReviewsPage > 0}" th:href="@{/admin(tab='reviews',reviewsPage=${moderationReviewsPage - 1})}">Önceki</a><span th:text="|Sayfa ${moderationReviewsPage + 1}|"></span>
+<a th:if="${moderationReviewsHasNext}" th:href="@{/admin(tab='reviews',reviewsPage=${moderationReviewsPage + 1})}">Sonraki</a>
+</nav>
+</section>
 
+<section id="panel-lookups" class="admin-tab-panel" role="tabpanel" aria-labelledby="tab-lookups" data-panel="lookups" hidden>
 <h2>Yayınevi / Yazar / Tür / Ekol ekle</h2>
 <section class="lookup-grid">
 <form method="post" action="/admin/publishers" class="admin-form"><h3>Yayınevi</h3><input name="name" placeholder="Yayınevi adı" required><input name="foundedYear" type="number" placeholder="Kuruluş yılı"><input name="website" placeholder="Web sitesi"><button>Ekle</button></form>
@@ -40,4 +94,69 @@
 <form method="post" action="/admin/genres" class="admin-form"><h3>Tür</h3><input name="name" placeholder="Tür adı" required><button>Ekle</button></form>
 <form method="post" action="/admin/schools" class="admin-form"><h3>Ekol</h3><input name="name" placeholder="Ekol adı" required><select name="direction"><option value="LTR">LTR</option><option value="RTL">RTL</option><option value="VERTICAL">VERTICAL</option></select><button>Ekle</button></form>
 </section>
-</main></body></html>
+</section>
+</main>
+<script>
+const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+const panels = Array.from(document.querySelectorAll('[data-panel]'));
+function activateTab(name, focus = false) {
+  const selected = tabs.find(tab => tab.dataset.tab === name) || tabs[0];
+  tabs.forEach(tab => {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+  });
+  panels.forEach(panel => { panel.hidden = panel.dataset.panel !== selected.dataset.tab; });
+  if (focus) selected.focus();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => activateTab(tab.dataset.tab));
+  tab.addEventListener('keydown', event => {
+    let next = index;
+    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    activateTab(tabs[next].dataset.tab, true);
+  });
+});
+activateTab(new URLSearchParams(window.location.search).get('tab') || 'series');
+
+document.querySelectorAll('form[action="/admin/chapters"], form[action="/admin/volumes"]').forEach(form => {
+  const input = form.querySelector('.series-search');
+  const select = form.querySelector('[data-series-select]');
+  const status = form.querySelector('.series-search-status');
+  let timer;
+  let request;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    if (request) request.abort();
+    select.replaceChildren(new Option('Seri seçin', ''));
+    if (input.value.trim().length < 2) {
+      status.textContent = 'Aramak için en az 2 karakter yazın.';
+      return;
+    }
+    status.textContent = 'Seriler aranıyor…';
+    timer = setTimeout(async () => {
+      request = new AbortController();
+      try {
+        const params = new URLSearchParams({ q: input.value.trim() });
+        const response = await fetch(`/admin/series/options?${params}`, { signal: request.signal });
+        if (!response.ok) throw new Error(`Seri araması başarısız oldu (${response.status}).`);
+        const rows = await response.json();
+        select.replaceChildren(new Option('Seri seçin', ''));
+        rows.forEach(row => select.add(new Option(row.title, row.series_id)));
+        status.textContent = rows.length ? `${rows.length} sonuç bulundu.` : 'Eşleşen seri bulunamadı.';
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          status.textContent = 'Seriler yüklenemedi. Lütfen tekrar deneyin.';
+          console.error(error);
+        }
+      }
+    }, 250);
+  });
+});
+</script>
+</body></html>

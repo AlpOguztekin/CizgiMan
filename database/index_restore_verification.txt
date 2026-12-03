@@ -1,0 +1,21 @@
+300006
+250003
+reading_logs	0	PRIMARY	1	log_id	A	299031	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	fk_rl_chapter	1	chapter_id	A	1	NULL	NULL	YES	BTREE			YES	NULL
+reading_logs	1	idx_rl_user_time	1	user_id	A	62803	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_rl_user_time	2	logged_at	A	299031	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_benchmark_user	1	user_id	A	63133	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_benchmark_user	2	logged_at	A	293255	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_rl_series_time	1	series_id	A	5	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_rl_series_time	2	logged_at	A	3225	NULL	NULL		BTREE			YES	NULL
+reviews	0	PRIMARY	1	review_id	A	249249	NULL	NULL		BTREE			YES	NULL
+reviews	0	uq_reviews_user_series	1	user_id	A	62548	NULL	NULL		BTREE			YES	NULL
+reviews	0	uq_reviews_user_series	2	series_id	A	249249	NULL	NULL		BTREE			YES	NULL
+reviews	1	idx_rev_user_time	1	user_id	A	62564	NULL	NULL		BTREE			YES	NULL
+reviews	1	idx_rev_user_time	2	created_at	A	249249	NULL	NULL		BTREE			YES	NULL
+reviews	1	idx_rev_series	1	series_id	A	4	NULL	NULL		BTREE			YES	NULL
+series	0	PRIMARY	1	series_id	A	484	NULL	NULL		BTREE			YES	NULL
+series	0	uq_series_title	1	title	A	484	NULL	NULL		BTREE			YES	NULL
+series	1	idx_series_pub	1	publisher_id	A	4	NULL	NULL	YES	BTREE			YES	NULL
+series	1	idx_series_school	1	school_id	A	5	NULL	NULL		BTREE			YES	NULL
+series	1	ftx_series_title	1	title	NULL	484	NULL	NULL		FULLTEXT			YES	NULL

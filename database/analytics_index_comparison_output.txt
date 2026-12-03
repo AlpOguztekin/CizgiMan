@@ -1,0 +1,56 @@
+measurement
+=== START: TARGETED FK/INDEX REMOVAL ===
+measurement
+=== INDEX-FREE TARGETS ===
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+reading_logs	0	PRIMARY	1	log_id	A	299031	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	fk_rl_chapter	1	chapter_id	A	1	NULL	NULL	YES	BTREE			YES	NULL
+reading_logs	1	idx_rl_user_time	1	user_id	A	62803	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_rl_user_time	2	logged_at	A	299031	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_benchmark_user	1	user_id	A	63133	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_benchmark_user	2	logged_at	A	293255	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+reviews	0	PRIMARY	1	review_id	A	249249	NULL	NULL		BTREE			YES	NULL
+reviews	0	uq_reviews_user_series	1	user_id	A	62548	NULL	NULL		BTREE			YES	NULL
+reviews	0	uq_reviews_user_series	2	series_id	A	249249	NULL	NULL		BTREE			YES	NULL
+reviews	1	idx_rev_user_time	1	user_id	A	62564	NULL	NULL		BTREE			YES	NULL
+reviews	1	idx_rev_user_time	2	created_at	A	249249	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+series	0	PRIMARY	1	series_id	A	484	NULL	NULL		BTREE			YES	NULL
+series	0	uq_series_title	1	title	A	484	NULL	NULL		BTREE			YES	NULL
+series	1	idx_series_pub	1	publisher_id	A	4	NULL	NULL	YES	BTREE			YES	NULL
+series	1	ftx_series_title	1	title	NULL	484	NULL	NULL		FULLTEXT			YES	NULL
+EXPLAIN
+-> Limit: 10 row(s)  (actual time=639..639 rows=6 loops=1)\n    -> Sort: log_count DESC, limit input to 10 row(s) per chunk  (actual time=639..639 rows=6 loops=1)\n        -> Table scan on <temporary>  (actual time=639..639 rows=6 loops=1)\n            -> Aggregate using temporary table  (actual time=639..639 rows=6 loops=1)\n                -> Nested loop inner join  (cost=239522 rows=299031) (actual time=0.588..467 rows=300006 loops=1)\n                    -> Nested loop inner join  (cost=134861 rows=299031) (actual time=0.586..295 rows=300006 loops=1)\n                        -> Table scan on rl  (cost=30200 rows=299031) (actual time=0.577..46.5 rows=300006 loops=1)\n                        -> Single-row index lookup on s using PRIMARY (series_id=rl.series_id)  (cost=0.25 rows=1) (actual time=688e-6..710e-6 rows=1 loops=300006)\n                    -> Single-row index lookup on cs using PRIMARY (school_id=s.school_id)  (cost=0.25 rows=1) (actual time=435e-6..457e-6 rows=1 loops=300006)\n
+EXPLAIN
+-> Sort: avg_rating DESC  (actual time=1886..1886 rows=2 loops=1)\n    -> Filter: (??? > `(select #2)`)  (actual time=1886..1886 rows=2 loops=1)\n        -> Table scan on <temporary>  (actual time=1886..1886 rows=5 loops=1)\n            -> Aggregate using temporary table  (actual time=1886..1886 rows=5 loops=1)\n                -> Nested loop inner join  (cost=199632 rows=249249) (actual time=0.633..394 rows=250003 loops=1)\n                    -> Nested loop inner join  (cost=112395 rows=249249) (actual time=0.631..251 rows=250003 loops=1)\n                        -> Table scan on r  (cost=25158 rows=249249) (actual time=0.627..40.2 rows=250003 loops=1)\n                        -> Single-row index lookup on s using PRIMARY (series_id=r.series_id)  (cost=0.25 rows=1) (actual time=705e-6..727e-6 rows=1 loops=250003)\n                    -> Single-row index lookup on cs using PRIMARY (school_id=s.school_id)  (cost=0.25 rows=1) (actual time=430e-6..452e-6 rows=1 loops=250003)\n-> Select #2 (subquery in projection; dependent)\n    -> Aggregate: avg(r2.rating)  (cost=114887 rows=1) (actual time=257..257 rows=1 loops=5)\n        -> Nested loop inner join  (cost=112395 rows=24925) (actual time=0.531..253 rows=62501 loops=5)\n            -> Table scan on r2  (cost=25158 rows=249249) (actual time=0.526..33.7 rows=250003 loops=5)\n            -> Filter: (s2.school_id = cs.school_id)  (cost=0.25 rows=0.1) (actual time=779e-6..796e-6 rows=0.25 loops=1.25e+6)\n                -> Single-row index lookup on s2 using PRIMARY (series_id=r2.series_id)  (cost=0.25 rows=1) (actual time=638e-6..660e-6 rows=1 loops=1.25e+6)\n
+EXPLAIN
+-> Index lookup on ranked using <auto_key0> (ranking=1)  (cost=0.35..3.5 rows=10) (actual time=2808..2900 rows=140632 loops=1)\n    -> Materialize  (cost=0..0 rows=0) (actual time=2808..2808 rows=140635 loops=1)\n        -> Window aggregate: rank() OVER (PARTITION BY rl.user_id ORDER BY genre_log_count desc )   (actual time=2583..2614 rows=140635 loops=1)\n            -> Sort: rl.user_id, genre_log_count DESC  (actual time=2583..2589 rows=140635 loops=1)\n                -> Table scan on <temporary>  (actual time=2537..2561 rows=140635 loops=1)\n                    -> Aggregate using temporary table  (actual time=2537..2537 rows=140634 loops=1)\n                        -> Nested loop inner join  (cost=721087 rows=1.07e+6) (actual time=0.685..869 rows=675021 loops=1)\n                            -> Nested loop inner join  (cost=347149 rows=1.07e+6) (actual time=0.682..423 rows=675021 loops=1)\n                                -> Table scan on rl  (cost=30200 rows=299031) (actual time=0.676..51.7 rows=300006 loops=1)\n                                -> Covering index lookup on sg using PRIMARY (series_id=rl.series_id)  (cost=0.703 rows=3.57) (actual time=701e-6..0.00105 rows=2.25 loops=300006)\n                            -> Single-row index lookup on g using PRIMARY (genre_id=sg.genre_id)  (cost=0.25 rows=1) (actual time=521e-6..543e-6 rows=1 loops=675021)\n
+EXPLAIN
+-> Sort: avg_rating DESC  (actual time=617..617 rows=3 loops=1)\n    -> Filter: (`count(0)` >= 100)  (actual time=617..617 rows=3 loops=1)\n        -> Table scan on <temporary>  (actual time=617..617 rows=3 loops=1)\n            -> Aggregate using temporary table  (actual time=617..617 rows=3 loops=1)\n                -> Nested loop inner join  (cost=261947 rows=249249) (actual time=0.661..520 rows=187502 loops=1)\n                    -> Inner hash join (no condition)  (cost=99935 rows=996996) (actual time=0.649..77.9 rows=1e+6 loops=1)\n                        -> Table scan on r  (cost=6290 rows=249249) (actual time=0.628..38.8 rows=250003 loops=1)\n                        -> Hash\n                            -> Covering index scan on p using name  (cost=1.4 rows=4) (actual time=0.0126..0.0154 rows=4 loops=1)\n                    -> Filter: (s.publisher_id = p.publisher_id)  (cost=0.0625 rows=0.25) (actual time=350e-6..362e-6 rows=0.187 loops=1e+6)\n                        -> Single-row index lookup on s using PRIMARY (series_id=r.series_id)  (cost=0.0625 rows=1) (actual time=214e-6..236e-6 rows=1 loops=1e+6)\n
+EXPLAIN
+-> Sort: monthly.school_name, monthly.`month`  (actual time=1034..1034 rows=14 loops=1)\n    -> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=1034..1034 rows=14 loops=1)\n        -> Temporary table  (cost=0..0 rows=0) (actual time=1034..1034 rows=14 loops=1)\n            -> Window aggregate with buffering: lag(monthly.log_count) OVER (PARTITION BY monthly.school_id ORDER BY monthly.`month` )   (actual time=1034..1034 rows=14 loops=1)\n                -> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=1034..1034 rows=14 loops=1)\n                    -> Temporary table  (cost=0..0 rows=0) (actual time=1034..1034 rows=14 loops=1)\n                        -> Window aggregate with buffering: lag(monthly.log_count) OVER (PARTITION BY monthly.school_id ORDER BY monthly.`month` )   (actual time=1034..1034 rows=14 loops=1)\n                            -> Sort: monthly.school_id, monthly.`month`  (cost=2.6..2.6 rows=0) (actual time=1034..1034 rows=14 loops=1)\n                                -> Table scan on monthly  (cost=2.5..2.5 rows=0) (actual time=1033..1033 rows=14 loops=1)\n                                    -> Materialize CTE monthly  (cost=0..0 rows=0) (actual time=1033..1033 rows=14 loops=1)\n                                        -> Table scan on <temporary>  (actual time=1033..1033 rows=14 loops=1)\n                                            -> Aggregate using temporary table  (actual time=1033..1033 rows=14 loops=1)\n                                                -> Nested loop inner join  (cost=433895 rows=179419) (actual time=0.473..853 rows=300006 loops=1)\n                                                    -> Inner hash join (no condition)  (cost=179718 rows=1.79e+6) (actual time=0.466..114 rows=1.8e+6 loops=1)\n                                                        -> Table scan on rl  (cost=5034 rows=299031) (actual time=0.427..49.5 rows=300006 loops=1)\n                                                        -> Hash\n                                                            -> Covering index scan on cs using name  (cost=1.6 rows=6) (actual time=0.0329..0.0349 rows=6 loops=1)\n                                                    -> Filter: (s.school_id = cs.school_id)  (cost=0.0417 rows=0.1) (actual time=320e-6..331e-6 rows=0.167 loops=1.8e+6)\n                                                        -> Single-row index lookup on s using PRIMARY (series_id=rl.series_id)  (cost=0.0417 rows=1) (actual time=185e-6..207e-6 rows=1 loops=1.8e+6)\n
+measurement
+=== INDEXES AND FOREIGN KEYS RESTORED ===
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+reading_logs	0	PRIMARY	1	log_id	A	299031	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	fk_rl_chapter	1	chapter_id	A	1	NULL	NULL	YES	BTREE			YES	NULL
+reading_logs	1	idx_rl_user_time	1	user_id	A	62803	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_rl_user_time	2	logged_at	A	299031	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_benchmark_user	1	user_id	A	63133	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_benchmark_user	2	logged_at	A	293255	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_rl_series_time	1	series_id	A	5	NULL	NULL		BTREE			YES	NULL
+reading_logs	1	idx_rl_series_time	2	logged_at	A	3225	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+reviews	0	PRIMARY	1	review_id	A	249249	NULL	NULL		BTREE			YES	NULL
+reviews	0	uq_reviews_user_series	1	user_id	A	62548	NULL	NULL		BTREE			YES	NULL
+reviews	0	uq_reviews_user_series	2	series_id	A	249249	NULL	NULL		BTREE			YES	NULL
+reviews	1	idx_rev_user_time	1	user_id	A	62564	NULL	NULL		BTREE			YES	NULL
+reviews	1	idx_rev_user_time	2	created_at	A	249249	NULL	NULL		BTREE			YES	NULL
+reviews	1	idx_rev_series	1	series_id	A	4	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+series	0	PRIMARY	1	series_id	A	484	NULL	NULL		BTREE			YES	NULL
+series	0	uq_series_title	1	title	A	484	NULL	NULL		BTREE			YES	NULL
+series	1	idx_series_pub	1	publisher_id	A	4	NULL	NULL	YES	BTREE			YES	NULL
+series	1	idx_series_school	1	school_id	A	5	NULL	NULL		BTREE			YES	NULL
+series	1	ftx_series_title	1	title	NULL	484	NULL	NULL		FULLTEXT			YES	NULL

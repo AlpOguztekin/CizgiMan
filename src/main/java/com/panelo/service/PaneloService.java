@@ -5,8 +5,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 @Service
 public class PaneloService {
@@ -19,20 +21,75 @@ public class PaneloService {
     }
 
     public List<Map<String,Object>> catalog(String search, String sort) {
+        return catalog(search, sort, null, null, null, null, null, null);
+    }
+
+    public List<Map<String,Object>> catalog(String search, String sort, Integer schoolId, Integer genreId,
+                                             String status, Integer publisherId, Integer year, String ageRating) {
         String orderBy = switch (sort == null ? "title" : sort) {
             case "rating" -> "avg_rating DESC, title ASC";
             case "newest" -> "start_year DESC, title ASC";
             case "chapters" -> "chapter_count DESC, title ASC";
             default -> "title ASC";
         };
-        if (search == null || search.isBlank()) {
-            return jdbc.queryForList("SELECT * FROM v_series_catalog ORDER BY " + orderBy);
+        StringBuilder sql = new StringBuilder("SELECT * FROM v_series_catalog WHERE 1=1");
+        List<Object> parameters = new ArrayList<>();
+        if (search != null && !search.isBlank()) {
+            sql.append(" AND (title LIKE CONCAT('%', ?, '%') OR original_title LIKE CONCAT('%', ?, '%'))");
+            parameters.add(search);
+            parameters.add(search);
         }
-        return jdbc.queryForList("SELECT * FROM v_series_catalog WHERE title LIKE CONCAT('%', ?, '%') OR original_title LIKE CONCAT('%', ?, '%') ORDER BY " + orderBy, search, search);
+        if (schoolId != null) {
+            sql.append(" AND school_id=?");
+            parameters.add(schoolId);
+        }
+        if (genreId != null) {
+            sql.append(" AND EXISTS (SELECT 1 FROM series_genres sg WHERE sg.series_id=v_series_catalog.series_id AND sg.genre_id=?)");
+            parameters.add(genreId);
+        }
+        if (status != null && !status.isBlank()) {
+            sql.append(" AND status=?");
+            parameters.add(status);
+        }
+        if (publisherId != null) {
+            sql.append(" AND publisher_id=?");
+            parameters.add(publisherId);
+        }
+        if (year != null) {
+            sql.append(" AND start_year<=? AND (end_year IS NULL OR end_year>=?)");
+            parameters.add(year);
+            parameters.add(year);
+        }
+        if (ageRating != null && !ageRating.isBlank()) {
+            sql.append(" AND age_rating=?");
+            parameters.add(ageRating);
+        }
+        sql.append(" ORDER BY ").append(orderBy);
+        return jdbc.queryForList(sql.toString(), parameters.toArray());
     }
 
     public List<Map<String,Object>> catalog(String search) {
         return catalog(search, "title");
+    }
+
+    public List<Map<String,Object>> catalogPage(int limit, int offset) {
+        validatePageBounds(limit, offset);
+        return jdbc.queryForList("""
+                SELECT * FROM v_series_catalog
+                ORDER BY title ASC
+                LIMIT ? OFFSET ?
+                """, limit, offset);
+    }
+
+    public List<Map<String,Object>> seriesOptions(String query) {
+        String search = query == null ? "" : query.trim();
+        return jdbc.queryForList("""
+                SELECT series_id,title
+                FROM series
+                WHERE title LIKE CONCAT('%', ?, '%')
+                ORDER BY title
+                LIMIT 30
+                """, search);
     }
 
     public Map<String,Object> seriesDetail(int id) {
@@ -81,6 +138,55 @@ public class PaneloService {
 
     public List<Map<String,Object>> chapters(int seriesId) {
         return jdbc.queryForList("SELECT chapter_id,chapter_number,title,language_code,release_date,page_count FROM chapters WHERE series_id=? ORDER BY chapter_number", seriesId);
+    }
+
+    public List<Map<String,Object>> readingLogs(int userId, int seriesId) {
+        return jdbc.queryForList("""
+            SELECT log_id,chapter_id,log_type,logged_at,note
+            FROM reading_logs WHERE user_id=? AND series_id=? ORDER BY logged_at DESC
+            """, userId, seriesId);
+    }
+
+    public Map<String,Object> review(int userId, int seriesId) {
+        List<Map<String,Object>> rows = jdbc.queryForList("""
+            SELECT rating,comment FROM reviews WHERE user_id=? AND series_id=?
+            """, userId, seriesId);
+        return rows.isEmpty() ? null : rows.getFirst();
+    }
+
+    @Transactional
+    public void deleteReview(int userId, int seriesId) {
+        jdbc.update("DELETE FROM reviews WHERE user_id=? AND series_id=?", userId, seriesId);
+    }
+
+    @Transactional
+    public void updateReadingLog(int userId, long logId, Integer chapterId, String logType, String note) {
+        if ("read_chapter".equals(logType) && chapterId == null) {
+            throw new IllegalArgumentException("Bölüm okudum kaydı için chapterId zorunludur");
+        }
+        Integer seriesId = jdbc.query("""
+            SELECT series_id FROM reading_logs WHERE log_id=? AND user_id=?
+            """, rs -> rs.next() ? rs.getInt(1) : null, logId, userId);
+        if (seriesId == null) {
+            throw new IllegalArgumentException("Okuma kaydı bulunamadı");
+        }
+        if (chapterId != null) {
+            Integer count = jdbc.queryForObject("SELECT COUNT(*) FROM chapters WHERE chapter_id=? AND series_id=?",
+                    Integer.class, chapterId, seriesId);
+            if (count == null || count == 0) throw new IllegalArgumentException("Bölüm bu seriye ait değil");
+        }
+        jdbc.update("""
+            UPDATE reading_logs SET chapter_id=?,log_type=?,note=? WHERE log_id=? AND user_id=?
+            """, chapterId, logType, note, logId, userId);
+    }
+
+    @Transactional
+    public void deleteReadingLog(int userId, long logId) {
+        jdbc.update("DELETE FROM reading_logs WHERE log_id=? AND user_id=?", logId, userId);
+    }
+
+    public List<Map<String,Object>> genres() {
+        return jdbc.queryForList("SELECT genre_id,name FROM genres ORDER BY name");
     }
 
     public List<Map<String,Object>> analytics() {
@@ -149,40 +255,40 @@ public class PaneloService {
     public void createSeries(String title, String originalTitle, String description, int schoolId,
                              Integer publisherId, String status, Integer startYear, Integer endYear,
                              String readingDirection, String ageRating, String coverPath,
-                             Integer chapterCount, Integer volumeCount) {
-        jdbc.update("""
-            INSERT INTO series(title,original_title,description,school_id,publisher_id,status,start_year,end_year,
-                               reading_direction,age_rating,cover_path,chapter_count,volume_count)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
-            """, title, originalTitle, description, schoolId, publisherId, status, startYear, endYear,
-            readingDirection, ageRating, coverPath, chapterCount, volumeCount);
+                             Integer chapterCount, Integer volumeCount, String role) {
+        withDatabaseRole(role, () -> jdbc.update("""
+                INSERT INTO series(title,original_title,description,school_id,publisher_id,status,start_year,end_year,
+                                   reading_direction,age_rating,cover_path,chapter_count,volume_count)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
+                """, title, originalTitle, description, schoolId, publisherId, status, startYear, endYear,
+                readingDirection, ageRating, coverPath, chapterCount, volumeCount));
     }
 
     @Transactional
     public void updateSeries(int seriesId, String title, String originalTitle, String description, int schoolId,
                              Integer publisherId, String status, Integer startYear, Integer endYear,
                              String readingDirection, String ageRating, String coverPath,
-                             Integer chapterCount, Integer volumeCount) {
-        jdbc.update("""
-            UPDATE series SET title=?,original_title=?,description=?,school_id=?,publisher_id=?,status=?,
-                              start_year=?,end_year=?,reading_direction=?,age_rating=?,cover_path=?,
-                              chapter_count=?,volume_count=? WHERE series_id=?
-            """, title, originalTitle, description, schoolId, publisherId, status, startYear, endYear,
-            readingDirection, ageRating, coverPath, chapterCount, volumeCount, seriesId);
+                             Integer chapterCount, Integer volumeCount, String role) {
+        withDatabaseRole(role, () -> jdbc.update("""
+                UPDATE series SET title=?,original_title=?,description=?,school_id=?,publisher_id=?,status=?,
+                                  start_year=?,end_year=?,reading_direction=?,age_rating=?,cover_path=?,
+                                  chapter_count=?,volume_count=? WHERE series_id=?
+                """, title, originalTitle, description, schoolId, publisherId, status, startYear, endYear,
+                readingDirection, ageRating, coverPath, chapterCount, volumeCount, seriesId));
     }
 
     @Transactional
-    public void deleteSeries(int seriesId) {
-        jdbc.update("DELETE FROM series WHERE series_id=?", seriesId);
+    public void deleteSeries(int seriesId, String role) {
+        withDatabaseRole(role, () -> jdbc.update("DELETE FROM series WHERE series_id=?", seriesId));
     }
 
     @Transactional
     public void createChapter(int seriesId, Integer volumeId, double chapterNumber, String languageCode,
-                              String title, Integer pageCount) {
-        jdbc.update("""
-            INSERT INTO chapters(series_id,volume_id,chapter_number,language_code,title,page_count)
-            VALUES(?,?,?,?,?,?)
-            """, seriesId, volumeId, chapterNumber, languageCode, title, pageCount);
+                              String title, Integer pageCount, String role) {
+        withDatabaseRole(role, () -> jdbc.update("""
+                INSERT INTO chapters(series_id,volume_id,chapter_number,language_code,title,page_count)
+                VALUES(?,?,?,?,?,?)
+                """, seriesId, volumeId, chapterNumber, languageCode, title, pageCount));
     }
 
     public List<Map<String,Object>> schools() {
@@ -195,46 +301,99 @@ public class PaneloService {
 
     @Transactional
     public void setUserRole(int userId, int roleId) {
-        jdbc.update("UPDATE users SET role_id=? WHERE user_id=?", roleId, userId);
+        withDatabaseRole("admin", () -> jdbc.update("UPDATE users SET role_id=? WHERE user_id=?", roleId, userId));
     }
 
     @Transactional
     public void setUserActive(int userId, boolean isActive) {
-        jdbc.update("UPDATE users SET is_active=? WHERE user_id=?", isActive, userId);
+        withDatabaseRole("admin", () -> jdbc.update("UPDATE users SET is_active=? WHERE user_id=?", isActive, userId));
     }
 
-    public List<Map<String,Object>> users() {
-        return jdbc.queryForList("SELECT u.user_id,u.username,u.email,u.is_active,r.role_id,r.role_name FROM users u JOIN roles r ON r.role_id=u.role_id ORDER BY u.user_id");
+    @Transactional(readOnly = true)
+    public List<Map<String,Object>> usersPage(int limit, int offset) {
+        validatePageBounds(limit, offset);
+        return withDatabaseRoleResult("admin", () -> jdbc.queryForList("""
+                SELECT u.user_id,u.username,u.email,u.is_active,r.role_id,r.role_name
+                FROM users u JOIN roles r ON r.role_id=u.role_id
+                ORDER BY u.user_id
+                LIMIT ? OFFSET ?
+                """, limit, offset));
     }
 
-    public List<Map<String,Object>> reviewsForModeration() {
-        return jdbc.queryForList("SELECT r.review_id,r.rating,r.comment,r.created_at,u.username,s.title FROM reviews r JOIN users u ON u.user_id=r.user_id JOIN series s ON s.series_id=r.series_id ORDER BY r.created_at DESC");
+    @Transactional(readOnly = true)
+    public List<Map<String,Object>> reviewsForModerationPage(int limit, int offset) {
+        validatePageBounds(limit, offset);
+        return withDatabaseRoleResult("admin", () -> jdbc.queryForList("""
+                SELECT r.review_id,r.rating,r.comment,r.created_at,u.username,s.title
+                FROM reviews r
+                JOIN users u ON u.user_id=r.user_id
+                JOIN series s ON s.series_id=r.series_id
+                ORDER BY r.created_at DESC, r.review_id DESC
+                LIMIT ? OFFSET ?
+                """, limit, offset));
     }
 
     @Transactional
     public void deleteReview(int reviewId) {
-        jdbc.update("DELETE FROM reviews WHERE review_id=?", reviewId);
+        withDatabaseRole("admin", () -> jdbc.update("DELETE FROM reviews WHERE review_id=?", reviewId));
     }
 
     @Transactional
-    public void createPublisher(String name, Integer countryId, Integer foundedYear, String website) {
-        jdbc.update("INSERT INTO publishers(name,country_id,founded_year,website) VALUES(?,?,?,?)", name,countryId,foundedYear,website);
+    public void createPublisher(String name, Integer countryId, Integer foundedYear, String website, String role) {
+        withDatabaseRole(role, () -> jdbc.update("INSERT INTO publishers(name,country_id,founded_year,website) VALUES(?,?,?,?)", name,countryId,foundedYear,website));
     }
 
     @Transactional
-    public void createCreator(String fullName, Integer countryId, String bio) {
-        jdbc.update("INSERT INTO creators(full_name,country_id,bio) VALUES(?,?,?)", fullName,countryId,bio);
+    public void createCreator(String fullName, Integer countryId, String bio, String role) {
+        withDatabaseRole(role, () -> jdbc.update("INSERT INTO creators(full_name,country_id,bio) VALUES(?,?,?)", fullName,countryId,bio));
     }
 
     @Transactional
-    public void createGenre(String name) {
-        Integer id=jdbc.queryForObject("SELECT COALESCE(MAX(genre_id),0)+1 FROM genres",Integer.class);
-        jdbc.update("INSERT IGNORE INTO genres(genre_id,name) VALUES(?,?)",id,name);
+    public void createGenre(String name, String role) {
+        withDatabaseRole(role, () -> {
+            Integer id=jdbc.queryForObject("SELECT COALESCE(MAX(genre_id),0)+1 FROM genres",Integer.class);
+            jdbc.update("INSERT IGNORE INTO genres(genre_id,name) VALUES(?,?)",id,name);
+        });
     }
 
     @Transactional
-    public void createComicSchool(String name, String direction) {
-        Integer id=jdbc.queryForObject("SELECT COALESCE(MAX(school_id),0)+1 FROM comic_schools",Integer.class);
-        jdbc.update("INSERT IGNORE INTO comic_schools(school_id,name,default_reading_direction) VALUES(?,?,?)",id,name,direction);
+    public void createComicSchool(String name, String direction, String role) {
+        withDatabaseRole(role, () -> {
+            Integer id=jdbc.queryForObject("SELECT COALESCE(MAX(school_id),0)+1 FROM comic_schools",Integer.class);
+            jdbc.update("INSERT IGNORE INTO comic_schools(school_id,name,default_reading_direction) VALUES(?,?,?)",id,name,direction);
+        });
+    }
+
+    @Transactional
+    public void createVolume(int seriesId, int volumeNumber, String title, String role) {
+        withDatabaseRole(role, () -> jdbc.update("INSERT INTO volumes(series_id,volume_number,title) VALUES(?,?,?)",
+                seriesId, volumeNumber, title));
+    }
+
+    private void withDatabaseRole(String applicationRole, Runnable action) {
+        withDatabaseRoleResult(applicationRole, () -> {
+            action.run();
+            return null;
+        });
+    }
+
+    private <T> T withDatabaseRoleResult(String applicationRole, Supplier<T> action) {
+        String databaseRole = switch (applicationRole) {
+            case "admin" -> "comic_admin";
+            case "editor" -> "comic_editor";
+            default -> throw new IllegalArgumentException("Bu işlem için geçerli bir rol gereklidir");
+        };
+        jdbc.execute("SET ROLE " + databaseRole);
+        try {
+            return action.get();
+        } finally {
+            jdbc.execute("SET ROLE DEFAULT");
+        }
+    }
+
+    private void validatePageBounds(int limit, int offset) {
+        if (limit < 1 || limit > 100 || offset < 0) {
+            throw new IllegalArgumentException("Geçersiz sayfalama sınırları");
+        }
     }
 }

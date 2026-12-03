@@ -14,8 +14,44 @@
             <p class="eyebrow">KATALOG</p>
             <h1>Serileri keşfet</h1>
         </div>
-        <form action="/series" class="catalog-controls">
+        <form action="/series" method="get" class="catalog-controls">
             <input name="q" th:value="${query}" placeholder="Başlığa göre ara">
+            <label for="school-filter">Ekol</label>
+            <select id="school-filter" name="schoolId">
+                <option value="">Tüm ekoller</option>
+                <option th:each="school : ${schools}" th:value="${school.school_id}" th:text="${school.name}"
+                        th:selected="${schoolId == school.school_id}"></option>
+            </select>
+            <label for="genre-filter">Tür</label>
+            <select id="genre-filter" name="genreId">
+                <option value="">Tüm türler</option>
+                <option th:each="genre : ${genres}" th:value="${genre.genre_id}" th:text="${genre.name}"
+                        th:selected="${genreId == genre.genre_id}"></option>
+            </select>
+            <label for="status-filter">Durum</label>
+            <select id="status-filter" name="status">
+                <option value="">Tüm durumlar</option>
+                <option value="ongoing" th:selected="${status == 'ongoing'}">Devam ediyor</option>
+                <option value="completed" th:selected="${status == 'completed'}">Tamamlandı</option>
+                <option value="hiatus" th:selected="${status == 'hiatus'}">Ara verdi</option>
+                <option value="cancelled" th:selected="${status == 'cancelled'}">İptal edildi</option>
+            </select>
+            <label for="publisher-filter">Yayınevi</label>
+            <select id="publisher-filter" name="publisherId">
+                <option value="">Tüm yayınevleri</option>
+                <option th:each="publisher : ${publishers}" th:value="${publisher.publisher_id}"
+                        th:text="${publisher.name}" th:selected="${publisherId == publisher.publisher_id}"></option>
+            </select>
+            <label for="year-filter">Yayın yılı</label>
+            <input id="year-filter" name="year" type="number" min="1800" max="2200"
+                   th:value="${year}" placeholder="Yıl">
+            <label for="age-filter">Yaş derecesi</label>
+            <select id="age-filter" name="ageRating">
+                <option value="">Tümü</option>
+                <option value="all" th:selected="${ageRating == 'all'}">Herkes</option>
+                <option value="teen" th:selected="${ageRating == 'teen'}">Genç</option>
+                <option value="mature" th:selected="${ageRating == 'mature'}">Yetişkin</option>
+            </select>
             <label for="sort-select">Sıralama</label>
             <select id="sort-select" name="sort">
                 <option value="title" th:selected="${sort == 'title'}">Ada göre</option>

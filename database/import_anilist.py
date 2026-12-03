@@ -105,25 +105,24 @@ def main():
         age_rating = "mature" if media["isAdult"] else "teen"
         cover = (media["coverImage"] or {}).get("extraLarge") or (media["coverImage"] or {}).get("large")
 
-        anilist_id = media["id"]
         average_score = media["averageScore"]
         chapter_count = media["chapters"]
         volume_count = media["volumes"]
 
         statements.append(
-            "INSERT INTO series(title,original_title,description,school_id,publisher_id,status,start_year,end_year,reading_direction,age_rating,cover_path,anilist_id,average_score,chapter_count,volume_count) "
+            "INSERT INTO series(title,original_title,description,school_id,publisher_id,status,start_year,end_year,reading_direction,age_rating,cover_path,average_score,chapter_count,volume_count) "
             "VALUES(" + ",".join([
                 sql_text(title), sql_text(original), sql_text(description), str(school), "NULL",
                 sql_text(status_value(media["status"])), "NULL" if not start_year else str(start_year),
                 "NULL" if not end_year else str(end_year), sql_text(direction), sql_text(age_rating), sql_text(cover),
-                str(anilist_id), "NULL" if average_score is None else str(round(average_score / 10, 2)),
+                "NULL" if average_score is None else str(round(average_score / 10, 2)),
                 "NULL" if chapter_count is None else str(chapter_count),
                 "NULL" if volume_count is None else str(volume_count)
             ]) + ") "
             "ON DUPLICATE KEY UPDATE original_title=VALUES(original_title),description=VALUES(description),"
             "school_id=VALUES(school_id),status=VALUES(status),start_year=VALUES(start_year),"
             "end_year=VALUES(end_year),reading_direction=VALUES(reading_direction),"
-            "age_rating=VALUES(age_rating),cover_path=VALUES(cover_path),anilist_id=VALUES(anilist_id),"
+            "age_rating=VALUES(age_rating),cover_path=VALUES(cover_path),"
             "average_score=VALUES(average_score),chapter_count=VALUES(chapter_count),volume_count=VALUES(volume_count);"
         )
 

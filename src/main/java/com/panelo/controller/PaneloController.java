@@ -2,12 +2,19 @@ package com.panelo.controller;
 
 import com.panelo.service.PaneloService;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 @Controller
 public class PaneloController {
+    private static final int ADMIN_PAGE_SIZE = 25;
+
     private final PaneloService service;
 
     public PaneloController(PaneloService service) {
@@ -23,17 +30,36 @@ public class PaneloController {
     @GetMapping("/series")
     public String series(@RequestParam(required=false) String q,
                          @RequestParam(required=false, defaultValue="title") String sort,
+                         @RequestParam(required=false) Integer schoolId,
+                         @RequestParam(required=false) Integer genreId,
+                         @RequestParam(required=false) String status,
+                         @RequestParam(required=false) Integer publisherId,
+                         @RequestParam(required=false) Integer year,
+                         @RequestParam(required=false) String ageRating,
                          Model model) {
-        model.addAttribute("series", service.catalog(q, sort));
+        model.addAttribute("series", service.catalog(q, sort, schoolId, genreId, status, publisherId, year, ageRating));
         model.addAttribute("query", q);
         model.addAttribute("sort", sort);
+        model.addAttribute("schoolId", schoolId);
+        model.addAttribute("genreId", genreId);
+        model.addAttribute("status", status);
+        model.addAttribute("publisherId", publisherId);
+        model.addAttribute("year", year);
+        model.addAttribute("ageRating", ageRating);
+        model.addAttribute("schools", service.schools());
+        model.addAttribute("genres", service.genres());
+        model.addAttribute("publishers", service.publishers());
         return "series";
     }
 
     @GetMapping("/series/{id}")
-    public String detail(@PathVariable int id, Model model) {
+    public String detail(@PathVariable int id, HttpSession session, Model model) {
         model.addAttribute("series", service.seriesDetail(id));
         model.addAttribute("chapters", service.chapters(id));
+        Object userId = session.getAttribute("userId");
+        model.addAttribute("readingLogs", userId == null ? java.util.List.of()
+                : service.readingLogs((Integer) userId, id));
+        model.addAttribute("review", userId == null ? null : service.review((Integer) userId, id));
         return "detail";
     }
 
@@ -68,6 +94,14 @@ public class PaneloController {
         return "redirect:/series/" + seriesId;
     }
 
+    @PostMapping("/reviews/{seriesId}/delete")
+    public String deleteOwnReview(HttpSession session, @PathVariable int seriesId) {
+        Object userId = session.getAttribute("userId");
+        if (userId == null) return "redirect:/login";
+        service.deleteReview((Integer) userId, seriesId);
+        return "redirect:/series/" + seriesId;
+    }
+
     @PostMapping("/logs")
     public String saveLog(HttpSession session,
                           @RequestParam int seriesId,
@@ -80,6 +114,27 @@ public class PaneloController {
         return "redirect:/series/" + seriesId;
     }
 
+    @PostMapping("/logs/{logId}/update")
+    public String updateLog(HttpSession session, @PathVariable long logId,
+                            @RequestParam int seriesId,
+                            @RequestParam(required=false) Integer chapterId,
+                            @RequestParam String logType,
+                            @RequestParam(required=false) String note) {
+        Object userId = session.getAttribute("userId");
+        if (userId == null) return "redirect:/login";
+        service.updateReadingLog((Integer) userId, logId, chapterId, logType, note);
+        return "redirect:/series/" + seriesId;
+    }
+
+    @PostMapping("/logs/{logId}/delete")
+    public String deleteLog(HttpSession session, @PathVariable long logId,
+                            @RequestParam int seriesId) {
+        Object userId = session.getAttribute("userId");
+        if (userId == null) return "redirect:/login";
+        service.deleteReadingLog((Integer) userId, logId);
+        return "redirect:/series/" + seriesId;
+    }
+
     @GetMapping("/analytics")
     public String analytics(Model model) {
         model.addAttribute("analytics", service.analytics());
@@ -88,15 +143,44 @@ public class PaneloController {
     }
 
     @GetMapping("/admin")
-    public String admin(HttpSession session, Model model) {
+    public String admin(HttpSession session, Model model,
+                        @RequestParam(defaultValue="series") String tab,
+                        @RequestParam(defaultValue="0") int seriesPage,
+                        @RequestParam(defaultValue="0") int usersPage,
+                        @RequestParam(defaultValue="0") int reviewsPage) {
         Object role = session.getAttribute("role");
         if (!"admin".equals(role) && !"editor".equals(role)) return "redirect:/login";
-        model.addAttribute("series", service.catalog(null));
+        model.addAttribute("activeTab", tab);
+        addPagedRows(model, "series", service.catalogPage(ADMIN_PAGE_SIZE + 1, pageOffset(seriesPage)),
+                seriesPage);
         model.addAttribute("schools", service.schools());
         model.addAttribute("publishers", service.publishers());
-        model.addAttribute("users", service.users());
-        model.addAttribute("moderationReviews", service.reviewsForModeration());
+        if ("admin".equals(role)) {
+            addPagedRows(model, "users", service.usersPage(ADMIN_PAGE_SIZE + 1, pageOffset(usersPage)),
+                    usersPage);
+            addPagedRows(model, "moderationReviews",
+                    service.reviewsForModerationPage(ADMIN_PAGE_SIZE + 1, pageOffset(reviewsPage)),
+                    reviewsPage);
+        } else {
+            model.addAttribute("users", List.of());
+            model.addAttribute("usersPage", 0);
+            model.addAttribute("usersHasNext", false);
+            model.addAttribute("moderationReviews", List.of());
+            model.addAttribute("moderationReviewsPage", 0);
+            model.addAttribute("moderationReviewsHasNext", false);
+        }
         return "admin";
+    }
+
+    @GetMapping("/admin/series/options")
+    @ResponseBody
+    public ResponseEntity<List<Map<String,Object>>> seriesOptions(HttpSession session,
+                                                                  @RequestParam(defaultValue="") String q) {
+        Object role = session.getAttribute("role");
+        if (!"admin".equals(role) && !"editor".equals(role)) {
+            return ResponseEntity.status(403).build();
+        }
+        return ResponseEntity.ok(service.seriesOptions(q));
     }
 
     @PostMapping("/admin/series")
@@ -111,7 +195,7 @@ public class PaneloController {
         Object role = session.getAttribute("role");
         if (!"admin".equals(role) && !"editor".equals(role)) return "redirect:/login";
         service.createSeries(title, originalTitle, description, schoolId, publisherId, status, startYear, endYear,
-                readingDirection, ageRating, coverPath, chapterCount, volumeCount);
+                readingDirection, ageRating, coverPath, chapterCount, volumeCount, role.toString());
         return "redirect:/admin";
     }
 
@@ -127,14 +211,14 @@ public class PaneloController {
         Object role = session.getAttribute("role");
         if (!"admin".equals(role) && !"editor".equals(role)) return "redirect:/login";
         service.updateSeries(id, title, originalTitle, description, schoolId, publisherId, status, startYear, endYear,
-                readingDirection, ageRating, coverPath, chapterCount, volumeCount);
+                readingDirection, ageRating, coverPath, chapterCount, volumeCount, role.toString());
         return "redirect:/admin";
     }
 
     @PostMapping("/admin/series/{id}/delete")
     public String deleteSeries(HttpSession session, @PathVariable int id) {
         if (!"admin".equals(session.getAttribute("role"))) return "redirect:/login";
-        service.deleteSeries(id);
+        service.deleteSeries(id, "admin");
         return "redirect:/admin";
     }
 
@@ -145,7 +229,17 @@ public class PaneloController {
             @RequestParam(required=false) Integer pageCount) {
         Object role = session.getAttribute("role");
         if (!"admin".equals(role) && !"editor".equals(role)) return "redirect:/login";
-        service.createChapter(seriesId, volumeId, chapterNumber, languageCode, title, pageCount);
+        service.createChapter(seriesId, volumeId, chapterNumber, languageCode, title, pageCount,
+                role.toString());
+        return "redirect:/admin";
+    }
+
+    @PostMapping("/admin/volumes")
+    public String createVolume(HttpSession session, @RequestParam int seriesId,
+                               @RequestParam int volumeNumber, @RequestParam(required=false) String title) {
+        Object role = session.getAttribute("role");
+        if (!"admin".equals(role) && !"editor".equals(role)) return "redirect:/login";
+        service.createVolume(seriesId, volumeNumber, title, role.toString());
         return "redirect:/admin";
     }
 
@@ -184,24 +278,39 @@ public class PaneloController {
     @PostMapping("/admin/publishers")
     public String createPublisher(HttpSession session,@RequestParam String name,@RequestParam(required=false) Integer countryId,@RequestParam(required=false) Integer foundedYear,@RequestParam(required=false) String website) {
         if (!"admin".equals(session.getAttribute("role")) && !"editor".equals(session.getAttribute("role"))) return "redirect:/login";
-        service.createPublisher(name,countryId,foundedYear,website); return "redirect:/admin";
+        service.createPublisher(name,countryId,foundedYear,website,session.getAttribute("role").toString()); return "redirect:/admin";
     }
 
     @PostMapping("/admin/creators")
     public String createCreator(HttpSession session,@RequestParam String fullName,@RequestParam(required=false) Integer countryId,@RequestParam(required=false) String bio) {
         if (!"admin".equals(session.getAttribute("role")) && !"editor".equals(session.getAttribute("role"))) return "redirect:/login";
-        service.createCreator(fullName,countryId,bio); return "redirect:/admin";
+        service.createCreator(fullName,countryId,bio,session.getAttribute("role").toString()); return "redirect:/admin";
     }
 
     @PostMapping("/admin/genres")
     public String createGenre(HttpSession session,@RequestParam String name) {
         if (!"admin".equals(session.getAttribute("role")) && !"editor".equals(session.getAttribute("role"))) return "redirect:/login";
-        service.createGenre(name); return "redirect:/admin";
+        service.createGenre(name,session.getAttribute("role").toString()); return "redirect:/admin";
     }
 
     @PostMapping("/admin/schools")
     public String createSchool(HttpSession session,@RequestParam String name,@RequestParam String direction) {
         if (!"admin".equals(session.getAttribute("role")) && !"editor".equals(session.getAttribute("role"))) return "redirect:/login";
-        service.createComicSchool(name,direction); return "redirect:/admin";
+        service.createComicSchool(name,direction,session.getAttribute("role").toString()); return "redirect:/admin";
+    }
+
+    private int pageOffset(int page) {
+        int safePage = Math.max(0, page);
+        return Math.min(safePage, Integer.MAX_VALUE / ADMIN_PAGE_SIZE) * ADMIN_PAGE_SIZE;
+    }
+
+    private void addPagedRows(Model model, String attribute, List<Map<String,Object>> rows, int page) {
+        boolean hasNext = rows.size() > ADMIN_PAGE_SIZE;
+        List<Map<String,Object>> pageRows = hasNext
+                ? new ArrayList<>(rows.subList(0, ADMIN_PAGE_SIZE))
+                : rows;
+        model.addAttribute(attribute, pageRows);
+        model.addAttribute(attribute + "Page", Math.max(0, page));
+        model.addAttribute(attribute + "HasNext", hasNext);
     }
 }

@@ -41,8 +41,13 @@ SELECT * FROM (
 -- Monthly trend query
 EXPLAIN ANALYZE
 WITH monthly AS (
- SELECT DATE_FORMAT(logged_at,'%Y-%m') month_key,COUNT(*) log_count
- FROM reading_logs GROUP BY DATE_FORMAT(logged_at,'%Y-%m')
+ SELECT cs.school_id,cs.name school_name,
+        DATE_FORMAT(rl.logged_at,'%Y-%m') month_key,COUNT(*) log_count
+ FROM reading_logs rl
+ JOIN series s ON s.series_id=rl.series_id
+ JOIN comic_schools cs ON cs.school_id=s.school_id
+ GROUP BY cs.school_id,cs.name,DATE_FORMAT(rl.logged_at,'%Y-%m')
 )
-SELECT month_key,log_count,LAG(log_count) OVER(ORDER BY month_key)
-FROM monthly;
+SELECT school_name,month_key,log_count,
+       LAG(log_count) OVER(PARTITION BY school_id ORDER BY month_key)
+FROM monthly ORDER BY school_name,month_key;

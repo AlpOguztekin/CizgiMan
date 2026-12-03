@@ -1,26 +1,33 @@
-# Panelo Database Evidence
+# Panelo Database Evidence and Reproduction
 
-## Data volume
-- Reading logs: 300,000
-- Reviews: 250,002
-- Series: 501
-- Users: includes 62,500 synthetic users
+## Synthetic data
 
-## Five analytical queries
-The complete result set is available in `database/analytics.sql`. The run output is captured as `/tmp/panelo_analytics.txt` in the implementation environment.
+`generate_synthetic_files.py` produces CSV files for 62,500 synthetic users, 300,000 reading logs and 250,000 reviews. Load them using `load_synthetic_files.sql`, then use its final `COUNT(*)` queries to record the actual counts. The CSVs are generated under `/tmp/panelo_load`; they are not source deliverables and must be regenerated before loading on another machine.
+
+## Analytical queries
+
+`analytics.sql` contains five queries. Each joins at least three tables and includes grouping, a subquery, or a window function. Execute with:
+
+```bash
+mysql -u root -p < database/analytics.sql
+```
+
+For optimizer plans, run each query with `EXPLAIN ANALYZE` on the same loaded data and preserve the terminal output alongside the observed row counts.
 
 ## Index comparison
-The benchmark result is `/tmp/panelo_index_comparison.txt`.
 
-Observed MySQL `EXPLAIN ANALYZE` cost:
-- Benchmark index present: cost 21312
-- Benchmark index removed: cost 22730
-- Benchmark index restored: cost 21312
+`index_comparison_safe.sql` measures one query with the benchmark index present, absent, and restored. Reproduce and save the plans with:
+
+```bash
+mysql -u root -p < database/index_comparison_safe.sql > index_comparison_output.txt
+```
+
+An earlier draft recorded optimizer cost estimates of 21312 with the index and 22730 without it. The original output was not present in the current project copy, so those values are historical and have not been independently verified here. Re-run the script and report the new plans, data volume, MySQL server version and elapsed-time details before treating the measurements as final evidence.
 
 ## Transaction evidence
-`database/transaction_test.sql` demonstrates:
-- COMMIT: library status and reading log remain.
-- ROLLBACK: reading log and library changes are removed.
+
+`transaction_test.sql` demonstrates both successful `COMMIT` and `ROLLBACK` behavior for the library and reading-log changes.
 
 ## Bulk load
-Synthetic files were generated with `database/generate_synthetic_files.py` and loaded using `LOAD DATA LOCAL INFILE` in `database/load_synthetic_files.sql`.
+
+Synthetic CSV files are loaded with `LOAD DATA LOCAL INFILE` in `load_synthetic_files.sql`. The SQL script prints resulting counts; capture those results with the report submission.
