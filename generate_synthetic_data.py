@@ -2,23 +2,23 @@
 """
 Panelo - sentetik kullanıcı / kütüphane / okuma kaydı / yorum üretici (BIL372)
 
-import_open_data.py ile yüklenen GERÇEK serilere ve bölümlere bağlı olarak şu
-tabloları doldurur:  users, library_entries, reading_logs, reviews
+database/schema.sql (ve varsa database/anilist_import.sql) ile oluşturulan
+tablolara batch insert (executemany) ile sentetik veri yükler:
+  users, library_entries, reading_logs, reviews
 
 Kurulum:   pip install mysql-connector-python
 Ortam değişkenleri (opsiyonel): MYSQL_HOST, MYSQL_PORT, MYSQL_USER,
                                 MYSQL_PASSWORD, MYSQL_DATABASE (panelo)
 
 Kullanım:
-  py generate_synthetic_data.py                 # varsayılan: 3000 okuyucu
-  py generate_synthetic_data.py --users 5000    # daha fazla veri
-  py generate_synthetic_data.py --reset         # önceki sentetik veriyi silip yeniden üret
+  python generate_synthetic_data.py --password SIFRENIZ
+  python generate_synthetic_data.py --users 16000 --password SIFRENIZ
+  python generate_synthetic_data.py --reset --password SIFRENIZ
 
-Varsayılan ayarlarla toplam yaklaşık 250-400 bin satır oluşur.
-Aynı --seed ile çalıştırınca aynı veri üretilir (tekrarlanabilirlik).
-
-NOT: password_hash alanı SAHTE bir yer tutucudur. Gerçek giriş yapılacaksa
-uygulamanda (BCrypt vb.) üretilen hash'lerle değiştir.
+Notlar:
+- database/schema.sql içindeki demo_reader, demo_editor, demo_admin hesaplarını korur.
+- --reset kullanılırsa bu 3 demo hesap BCrypt parolası (panelo123) ile yeniden eklenir.
+- --users verilmezse bölüm yoğunluğuna göre reading_logs >= 250.000 olacak şekilde otomatik seçilir.
 """
 
 import argparse
@@ -69,19 +69,29 @@ STATUS_WEIGHTS = [0.25, 0.25, 0.35, 0.15]
 REVIEW_PROB = {"completed": 0.55, "dropped": 0.30, "reading": 0.20}
 
 
-def connect():
+# database/auth_seed.sql içindeki 'panelo123' parolasının BCrypt hash'i
+DEMO_PASSWORD_HASH = "$2a$10$qqEXpq3fVPO60K7ZuICLPOaLcsQgd.Uf89DrrThY/nRJ9lXxuCoDG"
+DEMO_USERS = [
+    ("demo_reader", "reader@panelo.local", DEMO_PASSWORD_HASH, 3, date(2003, 1, 15)),
+    ("demo_editor", "editor@panelo.local", DEMO_PASSWORD_HASH, 2, date(1998, 5, 20)),
+    ("demo_admin",  "admin@panelo.local",  DEMO_PASSWORD_HASH, 1, date(1995, 11, 2)),
+]
+DEMO_USERNAMES = {u[0] for u in DEMO_USERS}
+
+
+def connect(args):
     return mysql.connector.connect(
-        host=os.getenv("MYSQL_HOST", "localhost"),
-        port=int(os.getenv("MYSQL_PORT", "3306")),
-        user=os.getenv("MYSQL_USER", "root"),
-        password=os.getenv("MYSQL_PASSWORD", ""),
-        database=os.getenv("MYSQL_DATABASE", "panelo"),
+        host=args.host,
+        port=args.port,
+        user=args.user,
+        password=args.password,
+        database=args.database,
         charset="utf8mb4",
     )
 
 
 class Buffer:
-    """Satırları biriktirir, belirli boyuta gelince toplu INSERT yapar."""
+    """Satırları biriktirir, belirli boyuta gelince toplu INSERT (batch) yapar."""
 
     def __init__(self, cn, sql, size=10000):
         self.cn, self.sql, self.size = cn, sql, size
@@ -96,10 +106,13 @@ class Buffer:
         if not self.rows:
             return
         cur = self.cn.cursor()
-        cur.executemany(self.sql, self.rows)
-        self.cn.commit()
-        self.total += len(self.rows)
-        self.rows = []
+        try:
+            cur.executemany(self.sql, self.rows)
+            self.cn.commit()
+            self.total += len(self.rows)
+            self.rows = []
+        finally:
+            cur.close()
 
 
 def rand_dt(start, end):
@@ -109,43 +122,58 @@ def rand_dt(start, end):
 
 def main():
     ap = argparse.ArgumentParser(description="Panelo sentetik veri üretici")
-    ap.add_argument("--users", type=int, default=3000, help="okuyucu sayısı")
+    ap.add_argument("--users", type=int, default=None,
+                    help="okuyucu sayısı (verilmezse reading_logs >= 250.000 olacak şekilde seçilir)")
     ap.add_argument("--max-logs", type=int, default=25,
                     help="bir kütüphane kaydı için en fazla read_chapter kaydı")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--reset", action="store_true",
-                    help="users, library_entries, reading_logs, reviews tablolarını boşaltır")
+                    help="users, library_entries, reading_logs, reviews tablolarını sıfırlayıp demo hesaplarla yeniden üretir")
+    ap.add_argument("--host", default=os.getenv("MYSQL_HOST", "localhost"))
+    ap.add_argument("--port", type=int, default=int(os.getenv("MYSQL_PORT", "3306")))
+    ap.add_argument("--user", default=os.getenv("MYSQL_USER", "root"))
+    ap.add_argument("--password", default=os.getenv("MYSQL_PASSWORD", ""))
+    ap.add_argument("--database", default=os.getenv("MYSQL_DATABASE", "panelo"))
     args = ap.parse_args()
 
     random.seed(args.seed)
     now = datetime.now().replace(microsecond=0)
 
-    cn = connect()
+    cn = connect(args)
     cur = cn.cursor()
 
     # --- Ön kontroller ----------------------------------------------------
     cur.execute("SELECT COUNT(*) FROM roles WHERE role_id IN (1,2,3)")
     if cur.fetchone()[0] != 3:
-        sys.exit("roles tablosunda 1,2,3 yok. Önce panelo_schema.sql dosyasını çalıştır.")
+        sys.exit("roles tablosunda 1,2,3 yok. Önce database/schema.sql dosyasını çalıştır.")
 
-    cur.execute("SELECT COUNT(*) FROM users")
-    if cur.fetchone()[0] > 0:
-        if not args.reset:
-            sys.exit("users tablosu dolu. Yeniden üretmek için --reset ekle.")
+    cur.execute(
+        "SELECT COUNT(*) FROM users WHERE username NOT IN ('demo_reader','demo_editor','demo_admin')"
+    )
+    non_demo_count = cur.fetchone()[0]
+    if non_demo_count > 0 and not args.reset:
+        sys.exit("users tablosunda zaten sentetik kullanıcılar var. Yeniden üretmek için --reset ekle.")
+
+    if args.reset:
         cur.execute("SET FOREIGN_KEY_CHECKS=0")
         for t in ("reviews", "reading_logs", "library_entries", "users"):
             cur.execute(f"TRUNCATE TABLE {t}")
         cur.execute("SET FOREIGN_KEY_CHECKS=1")
+        cur.executemany(
+            """INSERT INTO users (username, email, password_hash, role_id, birth_date, is_active)
+               VALUES (%s, %s, %s, %s, %s, TRUE)""",
+            DEMO_USERS,
+        )
         cn.commit()
-        print("Eski sentetik veri silindi.")
+        print("Eski veri sıfırlandı; demo_reader / demo_editor / demo_admin (panelo123) yeniden eklendi.")
 
     cur.execute("SELECT series_id FROM series ORDER BY series_id")
     series_ids = [r[0] for r in cur.fetchall()]
     if not series_ids:
-        sys.exit("series tablosu boş. Önce import_open_data.py ile seri yükle.")
+        sys.exit("series tablosu boş. Önce database/schema.sql (ve isteğe bağlı database/anilist_import.sql) çalıştır.")
 
     # Aynı bölüm birden çok dilde olabilir; her seri için tek bir dil seçilir
-    # (en çok bölümü olan dil, eşitlikte 'en' öncelikli) ki aynı bölüm iki kez okunmasın.
+    # (en çok bölümü olan dil, eşitlikte 'EN' öncelikli) ki aynı bölüm iki kez okunmasın.
     cur.execute("SELECT series_id, language_code, chapter_id FROM chapters "
                 "ORDER BY series_id, language_code, chapter_number")
     by_lang, n_all = {}, 0
@@ -154,12 +182,21 @@ def main():
         n_all += 1
     chapters = {}
     for sid, langs in by_lang.items():
-        best = max(langs, key=lambda l: (len(langs[l]), l == "en"))
+        best = max(langs, key=lambda l: (len(langs[l]), l.upper() == "EN"))
         chapters[sid] = langs[best]
-    print(f"{len(series_ids)} seri, {n_all} bölüm kaydı ({len(chapters)} serinin bölümü var).")
+
+    if args.users is None:
+        if len(chapters) >= 20:
+            args.users = 3000
+        elif len(series_ids) >= 20:
+            args.users = 16000
+        else:
+            args.users = 50000
+    print(f"{len(series_ids)} seri, {n_all} bölüm kaydı ({len(chapters)} serinin bölümü var). Hedef okuyucu: {args.users}")
 
     # --- 1) Kullanıcılar -----------------------------------------------------
-    used = set()
+    cur.execute("SELECT username FROM users")
+    used = {r[0] for r in cur.fetchall()}
 
     def new_username():
         while True:
@@ -169,15 +206,10 @@ def main():
                 return u
 
     def fake_hash(username):
-        return "$demo$" + username  # yer tutucu, gerçek hash DEĞİL
+        return "$demo$" + username  # yer tutucu, sentetik hesaplar giriş için kullanılmaz
 
     start_all = datetime(2023, 1, 1)
     user_rows = []
-    staff = [("admin", 1), ("editor1", 2), ("editor2", 2)]
-    for name, role in staff:
-        used.add(name)
-        user_rows.append((name, f"{name}@example.com", fake_hash(name), role,
-                          None, start_all, True))
     b_start, b_end = date(1970, 1, 1), date(2008, 6, 30)
     b_days = (b_end - b_start).days
     for _ in range(args.users):
@@ -193,9 +225,11 @@ def main():
     for r in user_rows:
         users_buf.add(r)
     users_buf.flush()
-    print(f"users: {users_buf.total} satır")
+    print(f"users (yeni eklenen): {users_buf.total} satır")
 
-    cur.execute("SELECT user_id, created_at FROM users WHERE role_id = 3")
+    cur.execute(
+        "SELECT user_id, created_at FROM users WHERE role_id = 3 AND username NOT IN ('demo_reader','demo_editor','demo_admin')"
+    )
     readers = cur.fetchall()
 
     # --- 2) Kütüphane, okuma kaydı, yorum ------------------------------------
