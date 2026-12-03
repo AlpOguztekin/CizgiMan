@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1925" height="1038" viewBox="0 0 1925 1038">
+<defs>
+  <filter id="tblShadow" x="-4%" y="-4%" width="108%" height="110%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.09"/>
+  </filter>
+  <marker id="arr_0284c7" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#0284c7"/></marker>
+  <marker id="arr_0891b2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#0891b2"/></marker>
+  <marker id="arr_0d9488" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#0d9488"/></marker>
+  <marker id="arr_15803d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#15803d"/></marker>
+  <marker id="arr_2563eb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#2563eb"/></marker>
+  <marker id="arr_4f46e5" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#4f46e5"/></marker>
+  <marker id="arr_7c3aed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#7c3aed"/></marker>
+  <marker id="arr_9333ea" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#9333ea"/></marker>
+  <marker id="arr_be185d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#be185d"/></marker>
+  <marker id="arr_d97706" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#d97706"/></marker>
+  <marker id="arr_ea580c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#ea580c"/></marker>
+</defs>
+<rect width="1925" height="1038" fill="#f8fafc"/>
+<rect x="0" y="0" width="1925" height="84" fill="#ffffff"/>
+<rect x="0" y="0" width="1925" height="5" fill="#15803d"/>
+<line x1="0" y1="84" x2="1925" y2="84" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="32" y="22" width="67.9" height="34" rx="8" fill="#dcfce7" stroke="#4ade80" stroke-width="1.5"/>
+<text x="66.0" y="44.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#15803d">BCNF</text>
+<text x="115.9" y="42" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Boyce-Codd Normal Form (BCNF) — Final Relational Schema</text>
+<text x="115.9" y="65" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" fill="#475569">Every non-trivial FD determinant X → Y is a superkey across all 17 relations. Weak-entity composite PKs prevent any non-superkey FK anomaly.</text>
+<text x="1726.5" y="47" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11" fill="#475569">Foreign Key → Referenced PK</text>
+<rect x="1694.5" y="34" width="26" height="17" rx="4" fill="#fef3c7"/><text x="1707.5" y="46" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+<text x="1567.0" y="47" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11" fill="#475569">Composite PK &amp; FK</text>
+<rect x="1521.0" y="34" width="40" height="17" rx="4" fill="#ede9fe"/><text x="1541.0" y="46" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#6d28d9">PK,FK</text>
+<text x="1360.4" y="47" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11" fill="#475569">Primary Key (underlined)</text>
+<rect x="1328.4" y="34" width="26" height="17" rx="4" fill="#dbeafe"/><text x="1341.4" y="46" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+<g id="fk-arrows">
+  <path d="M 446.0 384.4 L 359.0 384.4 Q 352.0 384.4 352.0 391.4 L 352.0 447.0 Q 352.0 454.0 345.0 454.0 L 312.0 454.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 446.0 384.4 L 359.0 384.4 Q 352.0 384.4 352.0 391.4 L 352.0 447.0 Q 352.0 454.0 345.0 454.0 L 312.0 454.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_0891b2)"/>
+  <path d="M 446.0 614.0 L 372.0 614.0 Q 365.0 614.0 365.0 607.0 L 365.0 461.0 Q 365.0 454.0 358.0 454.0 L 312.0 454.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 446.0 614.0 L 372.0 614.0 Q 365.0 614.0 365.0 607.0 L 365.0 461.0 Q 365.0 454.0 358.0 454.0 L 312.0 454.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_0891b2)"/>
+  <path d="M 446.0 929.3 L 385.0 929.3 Q 378.0 929.3 378.0 922.3 L 378.0 637.0 Q 378.0 630.0 371.0 630.0 L 312.0 630.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 446.0 929.3 L 385.0 929.3 Q 378.0 929.3 378.0 922.3 L 378.0 637.0 Q 378.0 630.0 371.0 630.0 L 312.0 630.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_d97706)"/>
+  <path d="M 446.0 771.6 L 435.0 771.6 Q 428.0 771.6 428.0 764.6 L 428.0 548.4 Q 428.0 542.0 434.4 542.0 L 442.0 542.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 446.0 771.6 L 435.0 771.6 Q 428.0 771.6 428.0 764.6 L 428.0 548.4 Q 428.0 542.0 434.4 542.0 L 442.0 542.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_ea580c)"/>
+  <path d="M 847.0 260.0 L 767.5 260.0 Q 760.5 260.0 760.5 253.0 L 760.5 185.7 Q 760.5 178.7 753.5 178.7 L 713.0 178.7" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 847.0 260.0 L 767.5 260.0 Q 760.5 260.0 760.5 253.0 L 760.5 185.7 Q 760.5 178.7 753.5 178.7 L 713.0 178.7" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_4f46e5)"/>
+  <path d="M 847.0 284.0 L 780.5 284.0 Q 773.5 284.0 773.5 291.0 L 773.5 329.4 Q 773.5 336.4 766.5 336.4 L 713.0 336.4" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 847.0 284.0 L 780.5 284.0 Q 773.5 284.0 773.5 291.0 L 773.5 329.4 Q 773.5 336.4 766.5 336.4 L 713.0 336.4" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_0284c7)"/>
+  <path d="M 709.0 747.6 L 727.5 747.6 Q 734.5 747.6 734.5 740.6 L 734.5 171.0 Q 734.5 164.0 741.5 164.0 L 843.0 164.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 709.0 747.6 L 727.5 747.6 Q 734.5 747.6 734.5 740.6 L 734.5 171.0 Q 734.5 164.0 741.5 164.0 L 843.0 164.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_2563eb)"/>
+  <path d="M 709.0 905.3 L 740.5 905.3 Q 747.5 905.3 747.5 898.3 L 747.5 171.0 Q 747.5 164.0 754.5 164.0 L 843.0 164.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 709.0 905.3 L 740.5 905.3 Q 747.5 905.3 747.5 898.3 L 747.5 171.0 Q 747.5 164.0 754.5 164.0 L 843.0 164.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_2563eb)"/>
+  <path d="M 847.0 566.0 L 836.0 566.0 Q 829.0 566.0 829.0 559.0 L 829.0 170.4 Q 829.0 164.0 835.4 164.0 L 843.0 164.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 847.0 566.0 L 836.0 566.0 Q 829.0 566.0 829.0 559.0 L 829.0 170.4 Q 829.0 164.0 835.4 164.0 L 843.0 164.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_2563eb)"/>
+  <path d="M 847.0 776.0 L 824.0 776.0 Q 817.0 776.0 817.0 769.0 L 817.0 171.0 Q 817.0 164.0 824.0 164.0 L 843.0 164.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 847.0 776.0 L 824.0 776.0 Q 817.0 776.0 817.0 769.0 L 817.0 171.0 Q 817.0 164.0 824.0 164.0 L 843.0 164.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_2563eb)"/>
+  <path d="M 847.0 824.0 L 812.0 824.0 Q 805.0 824.0 805.0 817.0 L 805.0 597.0 Q 805.0 590.0 812.0 590.0 L 843.0 590.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 847.0 824.0 L 812.0 824.0 Q 805.0 824.0 805.0 817.0 L 805.0 597.0 Q 805.0 590.0 812.0 590.0 L 843.0 590.0" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_15803d)"/>
+  <path d="M 1232.0 242.0 L 1144.0 242.0 Q 1137.0 242.0 1137.0 235.0 L 1137.0 171.0 Q 1137.0 164.0 1130.0 164.0 L 1098.0 164.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1232.0 242.0 L 1144.0 242.0 Q 1137.0 242.0 1137.0 235.0 L 1137.0 171.0 Q 1137.0 164.0 1130.0 164.0 L 1098.0 164.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_2563eb)"/>
+  <path d="M 1232.0 490.0 L 1157.0 490.0 Q 1150.0 490.0 1150.0 483.0 L 1150.0 171.0 Q 1150.0 164.0 1143.0 164.0 L 1098.0 164.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1232.0 490.0 L 1157.0 490.0 Q 1150.0 490.0 1150.0 483.0 L 1150.0 171.0 Q 1150.0 164.0 1143.0 164.0 L 1098.0 164.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_2563eb)"/>
+  <path d="M 1232.0 714.0 L 1170.0 714.0 Q 1163.0 714.0 1163.0 707.0 L 1163.0 171.0 Q 1163.0 164.0 1156.0 164.0 L 1098.0 164.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1232.0 714.0 L 1170.0 714.0 Q 1163.0 714.0 1163.0 707.0 L 1163.0 171.0 Q 1163.0 164.0 1156.0 164.0 L 1098.0 164.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_2563eb)"/>
+  <path d="M 1232.0 866.0 L 1183.0 866.0 Q 1176.0 866.0 1176.0 859.0 L 1176.0 783.0 Q 1176.0 776.0 1169.0 776.0 L 1098.0 776.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1232.0 866.0 L 1183.0 866.0 Q 1176.0 866.0 1176.0 859.0 L 1176.0 783.0 Q 1176.0 776.0 1169.0 776.0 L 1098.0 776.0" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_0d9488)"/>
+  <path d="M 1232.0 890.0 L 1196.0 890.0 Q 1189.0 890.0 1189.0 883.0 L 1189.0 807.0 Q 1189.0 800.0 1182.0 800.0 L 1098.0 800.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1232.0 890.0 L 1196.0 890.0 Q 1189.0 890.0 1189.0 883.0 L 1189.0 807.0 Q 1189.0 800.0 1182.0 800.0 L 1098.0 800.0" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_0d9488)"/>
+  <path d="M 1471.0 218.0 L 1513.5 218.0 Q 1520.5 218.0 1520.5 225.0 L 1520.5 427.0 Q 1520.5 434.0 1527.5 434.0 L 1605.0 434.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1471.0 218.0 L 1513.5 218.0 Q 1520.5 218.0 1520.5 225.0 L 1520.5 427.0 Q 1520.5 434.0 1527.5 434.0 L 1605.0 434.0" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_7c3aed)"/>
+  <path d="M 1471.0 466.0 L 1526.5 466.0 Q 1533.5 466.0 1533.5 459.0 L 1533.5 441.0 Q 1533.5 434.0 1540.5 434.0 L 1605.0 434.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1471.0 466.0 L 1526.5 466.0 Q 1533.5 466.0 1533.5 459.0 L 1533.5 441.0 Q 1533.5 434.0 1540.5 434.0 L 1605.0 434.0" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_7c3aed)"/>
+  <path d="M 1471.0 690.0 L 1539.5 690.0 Q 1546.5 690.0 1546.5 697.0 L 1546.5 723.0 Q 1546.5 730.0 1553.5 730.0 L 1605.0 730.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1471.0 690.0 L 1539.5 690.0 Q 1546.5 690.0 1546.5 697.0 L 1546.5 723.0 Q 1546.5 730.0 1553.5 730.0 L 1605.0 730.0" fill="none" stroke="#be185d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_be185d)"/>
+  <path d="M 1471.0 842.0 L 1552.5 842.0 Q 1559.5 842.0 1559.5 835.0 L 1559.5 737.0 Q 1559.5 730.0 1566.5 730.0 L 1605.0 730.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1471.0 842.0 L 1552.5 842.0 Q 1559.5 842.0 1559.5 835.0 L 1559.5 737.0 Q 1559.5 730.0 1566.5 730.0 L 1605.0 730.0" fill="none" stroke="#be185d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_be185d)"/>
+  <path d="M 1825.0 530.0 L 1836.0 530.0 Q 1843.0 530.0 1843.0 523.0 L 1843.0 288.4 Q 1843.0 282.0 1836.6 282.0 L 1829.0 282.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1825.0 530.0 L 1836.0 530.0 Q 1843.0 530.0 1843.0 523.0 L 1843.0 288.4 Q 1843.0 282.0 1836.6 282.0 L 1829.0 282.0" fill="none" stroke="#9333ea" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_9333ea)"/>
+  <path d="M 1825.0 754.0 L 1848.0 754.0 Q 1855.0 754.0 1855.0 747.0 L 1855.0 441.0 Q 1855.0 434.0 1848.0 434.0 L 1829.0 434.0" fill="none" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1825.0 754.0 L 1848.0 754.0 Q 1855.0 754.0 1855.0 747.0 L 1855.0 441.0 Q 1855.0 434.0 1848.0 434.0 L 1829.0 434.0" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_7c3aed)"/>
+</g>
+<g id="tables">
+  <clipPath id="clip_COUNTRY"><rect x="92.0" y="408.0" width="216.0" height="112.0" rx="8"/></clipPath>
+  <rect x="92.0" y="408.0" width="216.0" height="112.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_COUNTRY)">
+    <rect x="92.0" y="408.0" width="216.0" height="34" fill="#0f766e"/>
+    <text x="104.0" y="429.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">COUNTRY</text>
+    <rect x="244.3" y="416.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="272.1" y="428.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="92.0" y="442.0" width="216.0" height="24" fill="#f0fdfa"/>
+    <rect x="100.0" y="446.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="113.0" y="457.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="146.0" y="458.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">country_id</text>
+    <line x1="146.0" y1="460.2" x2="218.2" y2="460.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="92.0" y="466.0" width="216.0" height="24" fill="#f8fafc"/>
+    <line x1="92.0" y1="466.0" x2="308.0" y2="466.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="146.0" y="482.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">name</text>
+    <line x1="92.0" y1="490.0" x2="308.0" y2="490.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="146.0" y="506.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">iso_code</text>
+  </g>
+  <rect x="92.0" y="408.0" width="216.0" height="112.0" rx="8" fill="none" stroke="#5eead4" stroke-width="1.4"/>
+  <clipPath id="clip_GENRE"><rect x="92.0" y="584.0" width="216.0" height="88.0" rx="8"/></clipPath>
+  <rect x="92.0" y="584.0" width="216.0" height="88.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_GENRE)">
+    <rect x="92.0" y="584.0" width="216.0" height="34" fill="#0f766e"/>
+    <text x="104.0" y="605.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">GENRE</text>
+    <rect x="244.3" y="592.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="272.1" y="604.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="92.0" y="618.0" width="216.0" height="24" fill="#f0fdfa"/>
+    <rect x="100.0" y="622.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="113.0" y="633.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="146.0" y="634.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">genre_id</text>
+    <line x1="146.0" y1="636.2" x2="203.8" y2="636.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="92.0" y="642.0" width="216.0" height="24" fill="#f8fafc"/>
+    <line x1="92.0" y1="642.0" x2="308.0" y2="642.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="146.0" y="658.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">name</text>
+  </g>
+  <rect x="92.0" y="584.0" width="216.0" height="88.0" rx="8" fill="none" stroke="#5eead4" stroke-width="1.4"/>
+  <clipPath id="clip_COMIC_SCHOOL"><rect x="446.0" y="132.7" width="263.0" height="112.0" rx="8"/></clipPath>
+  <rect x="446.0" y="132.7" width="263.0" height="112.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_COMIC_SCHOOL)">
+    <rect x="446.0" y="132.7" width="263.0" height="34" fill="#0f766e"/>
+    <text x="458.0" y="154.2" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">COMIC_SCHOOL</text>
+    <rect x="645.3" y="140.7" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="673.1" y="153.2" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="446.0" y="166.7" width="263.0" height="24" fill="#f0fdfa"/>
+    <rect x="454.0" y="170.7" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="467.0" y="181.7" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="500.0" y="182.7" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">school_id</text>
+    <line x1="500.0" y1="184.9" x2="565.0" y2="184.9" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="446.0" y="190.7" width="263.0" height="24" fill="#f8fafc"/>
+    <line x1="446.0" y1="190.7" x2="709.0" y2="190.7" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="500.0" y="206.7" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">name</text>
+    <line x1="446.0" y1="214.7" x2="709.0" y2="214.7" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="500.0" y="230.7" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">default_reading_direction</text>
+  </g>
+  <rect x="446.0" y="132.7" width="263.0" height="112.0" rx="8" fill="none" stroke="#5eead4" stroke-width="1.4"/>
+  <clipPath id="clip_PUBLISHER"><rect x="446.0" y="290.4" width="263.0" height="160.0" rx="8"/></clipPath>
+  <rect x="446.0" y="290.4" width="263.0" height="160.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_PUBLISHER)">
+    <rect x="446.0" y="290.4" width="263.0" height="34" fill="#0f766e"/>
+    <text x="458.0" y="311.9" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">PUBLISHER</text>
+    <rect x="645.3" y="298.4" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="673.1" y="310.9" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="446.0" y="324.4" width="263.0" height="24" fill="#f0fdfa"/>
+    <rect x="454.0" y="328.4" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="467.0" y="339.4" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="500.0" y="340.4" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">publisher_id</text>
+    <line x1="500.0" y1="342.6" x2="586.6" y2="342.6" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="446.0" y="348.4" width="263.0" height="24" fill="#f8fafc"/>
+    <line x1="446.0" y1="348.4" x2="709.0" y2="348.4" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="500.0" y="364.4" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">name</text>
+    <line x1="446.0" y1="372.4" x2="709.0" y2="372.4" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="454.0" y="376.4" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="467.0" y="387.4" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="500.0" y="388.4" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">country_id</text>
+    <text x="700.0" y="387.9" text-anchor="end" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-style="italic" fill="#64748b">NULL</text>
+    <rect x="446.0" y="396.4" width="263.0" height="24" fill="#f8fafc"/>
+    <line x1="446.0" y1="396.4" x2="709.0" y2="396.4" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="500.0" y="412.4" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">founded_year</text>
+    <line x1="446.0" y1="420.4" x2="709.0" y2="420.4" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="500.0" y="436.4" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">website</text>
+  </g>
+  <rect x="446.0" y="290.4" width="263.0" height="160.0" rx="8" fill="none" stroke="#5eead4" stroke-width="1.4"/>
+  <clipPath id="clip_CREATOR"><rect x="446.0" y="496.0" width="263.0" height="160.0" rx="8"/></clipPath>
+  <rect x="446.0" y="496.0" width="263.0" height="160.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_CREATOR)">
+    <rect x="446.0" y="496.0" width="263.0" height="34" fill="#0f766e"/>
+    <text x="458.0" y="517.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">CREATOR</text>
+    <rect x="645.3" y="504.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="673.1" y="516.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="446.0" y="530.0" width="263.0" height="24" fill="#f0fdfa"/>
+    <rect x="454.0" y="534.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="467.0" y="545.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="500.0" y="546.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">creator_id</text>
+    <line x1="500.0" y1="548.2" x2="572.2" y2="548.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="446.0" y="554.0" width="263.0" height="24" fill="#f8fafc"/>
+    <line x1="446.0" y1="554.0" x2="709.0" y2="554.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="500.0" y="570.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">full_name</text>
+    <line x1="446.0" y1="578.0" x2="709.0" y2="578.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="500.0" y="594.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">birth_date</text>
+    <rect x="446.0" y="602.0" width="263.0" height="24" fill="#f8fafc"/>
+    <line x1="446.0" y1="602.0" x2="709.0" y2="602.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="454.0" y="606.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="467.0" y="617.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="500.0" y="618.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">country_id</text>
+    <text x="700.0" y="617.5" text-anchor="end" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-style="italic" fill="#64748b">NULL</text>
+    <line x1="446.0" y1="626.0" x2="709.0" y2="626.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="500.0" y="642.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">bio</text>
+  </g>
+  <rect x="446.0" y="496.0" width="263.0" height="160.0" rx="8" fill="none" stroke="#5eead4" stroke-width="1.4"/>
+  <clipPath id="clip_SERIES_CREATOR"><rect x="446.0" y="701.6" width="263.0" height="112.0" rx="8"/></clipPath>
+  <rect x="446.0" y="701.6" width="263.0" height="112.0" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_SERIES_CREATOR)">
+    <rect x="446.0" y="701.6" width="263.0" height="34" fill="#9a3412"/>
+    <text x="458.0" y="723.1" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">SERIES_CREATOR</text>
+    <rect x="645.3" y="709.6" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="673.1" y="722.1" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="446.0" y="735.6" width="263.0" height="24" fill="#fff7ed"/>
+    <rect x="454.0" y="739.6" width="40" height="16" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>    <text x="474.0" y="750.6" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#6d28d9">PK,FK</text>
+    <text x="500.0" y="751.6" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">series_id</text>
+    <line x1="500.0" y1="753.8" x2="565.0" y2="753.8" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="446.0" y="759.6" width="263.0" height="24" fill="#fff7ed"/>
+    <line x1="446.0" y1="759.6" x2="709.0" y2="759.6" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="454.0" y="763.6" width="40" height="16" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>    <text x="474.0" y="774.6" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#6d28d9">PK,FK</text>
+    <text x="500.0" y="775.6" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">creator_id</text>
+    <line x1="500.0" y1="777.8" x2="572.2" y2="777.8" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="446.0" y="783.6" width="263.0" height="24" fill="#fff7ed"/>
+    <line x1="446.0" y1="783.6" x2="709.0" y2="783.6" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="454.0" y="787.6" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="467.0" y="798.6" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="500.0" y="799.6" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">credit_role</text>
+    <line x1="500.0" y1="801.8" x2="579.4" y2="801.8" stroke="#1d4ed8" stroke-width="1.2"/>
+  </g>
+  <rect x="446.0" y="701.6" width="263.0" height="112.0" rx="8" fill="none" stroke="#fdba74" stroke-width="1.4"/>
+  <clipPath id="clip_SERIES_GENRE"><rect x="446.0" y="859.3" width="263.0" height="88.0" rx="8"/></clipPath>
+  <rect x="446.0" y="859.3" width="263.0" height="88.0" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_SERIES_GENRE)">
+    <rect x="446.0" y="859.3" width="263.0" height="34" fill="#9a3412"/>
+    <text x="458.0" y="880.8" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">SERIES_GENRE</text>
+    <rect x="645.3" y="867.3" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="673.1" y="879.8" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="446.0" y="893.3" width="263.0" height="24" fill="#fff7ed"/>
+    <rect x="454.0" y="897.3" width="40" height="16" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>    <text x="474.0" y="908.3" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#6d28d9">PK,FK</text>
+    <text x="500.0" y="909.3" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">series_id</text>
+    <line x1="500.0" y1="911.5" x2="565.0" y2="911.5" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="446.0" y="917.3" width="263.0" height="24" fill="#fff7ed"/>
+    <line x1="446.0" y1="917.3" x2="709.0" y2="917.3" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="454.0" y="921.3" width="40" height="16" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>    <text x="474.0" y="932.3" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#6d28d9">PK,FK</text>
+    <text x="500.0" y="933.3" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">genre_id</text>
+    <line x1="500.0" y1="935.5" x2="557.8" y2="935.5" stroke="#1d4ed8" stroke-width="1.2"/>
+  </g>
+  <rect x="446.0" y="859.3" width="263.0" height="88.0" rx="8" fill="none" stroke="#fdba74" stroke-width="1.4"/>
+  <clipPath id="clip_SERIES"><rect x="847.0" y="118.0" width="247.0" height="376.0" rx="8"/></clipPath>
+  <rect x="847.0" y="118.0" width="247.0" height="376.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_SERIES)">
+    <rect x="847.0" y="118.0" width="247.0" height="34" fill="#1e3a8a"/>
+    <text x="859.0" y="139.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">SERIES</text>
+    <rect x="1030.3" y="126.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="1058.1" y="138.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="847.0" y="152.0" width="247.0" height="24" fill="#eff6ff"/>
+    <rect x="855.0" y="156.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="868.0" y="167.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="901.0" y="168.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">series_id</text>
+    <line x1="901.0" y1="170.2" x2="966.0" y2="170.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="847.0" y="176.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="176.0" x2="1094.0" y2="176.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="192.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">title</text>
+    <line x1="847.0" y1="200.0" x2="1094.0" y2="200.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="216.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">original_title</text>
+    <rect x="847.0" y="224.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="224.0" x2="1094.0" y2="224.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="240.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">description</text>
+    <line x1="847.0" y1="248.0" x2="1094.0" y2="248.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="855.0" y="252.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="868.0" y="263.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="901.0" y="264.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">school_id</text>
+    <rect x="847.0" y="272.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="272.0" x2="1094.0" y2="272.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="855.0" y="276.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="868.0" y="287.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="901.0" y="288.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">publisher_id</text>
+    <text x="1085.0" y="287.5" text-anchor="end" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-style="italic" fill="#64748b">NULL</text>
+    <line x1="847.0" y1="296.0" x2="1094.0" y2="296.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="312.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">status</text>
+    <rect x="847.0" y="320.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="320.0" x2="1094.0" y2="320.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="336.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">start_year</text>
+    <line x1="847.0" y1="344.0" x2="1094.0" y2="344.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="360.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">end_year</text>
+    <rect x="847.0" y="368.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="368.0" x2="1094.0" y2="368.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="384.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">reading_direction</text>
+    <line x1="847.0" y1="392.0" x2="1094.0" y2="392.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="408.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">age_rating</text>
+    <rect x="847.0" y="416.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="416.0" x2="1094.0" y2="416.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="432.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">cover_path</text>
+    <line x1="847.0" y1="440.0" x2="1094.0" y2="440.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="456.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">chapter_count</text>
+    <rect x="847.0" y="464.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="464.0" x2="1094.0" y2="464.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="480.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">volume_count</text>
+  </g>
+  <rect x="847.0" y="118.0" width="247.0" height="376.0" rx="8" fill="none" stroke="#93c5fd" stroke-width="1.4"/>
+  <clipPath id="clip_VOLUME"><rect x="847.0" y="520.0" width="247.0" height="184.0" rx="8"/></clipPath>
+  <rect x="847.0" y="520.0" width="247.0" height="184.0" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_VOLUME)">
+    <rect x="847.0" y="520.0" width="247.0" height="34" fill="#166534"/>
+    <text x="859.0" y="541.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">VOLUME</text>
+    <rect x="1030.3" y="528.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="1058.1" y="540.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="847.0" y="554.0" width="247.0" height="24" fill="#f0fdf4"/>
+    <rect x="855.0" y="558.0" width="40" height="16" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>    <text x="875.0" y="569.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#6d28d9">PK,FK</text>
+    <text x="901.0" y="570.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">series_id</text>
+    <line x1="901.0" y1="572.2" x2="966.0" y2="572.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="847.0" y="578.0" width="247.0" height="24" fill="#f0fdf4"/>
+    <line x1="847.0" y1="578.0" x2="1094.0" y2="578.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="855.0" y="582.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="868.0" y="593.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="901.0" y="594.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">volume_id</text>
+    <line x1="901.0" y1="596.2" x2="966.0" y2="596.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <line x1="847.0" y1="602.0" x2="1094.0" y2="602.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="618.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">volume_number</text>
+    <rect x="847.0" y="626.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="626.0" x2="1094.0" y2="626.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="642.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">title</text>
+    <line x1="847.0" y1="650.0" x2="1094.0" y2="650.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="666.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">release_date</text>
+    <rect x="847.0" y="674.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="674.0" x2="1094.0" y2="674.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="690.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">isbn</text>
+  </g>
+  <rect x="847.0" y="520.0" width="247.0" height="184.0" rx="8" fill="none" stroke="#86efac" stroke-width="1.4"/>
+  <clipPath id="clip_CHAPTER"><rect x="847.0" y="730.0" width="247.0" height="232.0" rx="8"/></clipPath>
+  <rect x="847.0" y="730.0" width="247.0" height="232.0" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_CHAPTER)">
+    <rect x="847.0" y="730.0" width="247.0" height="34" fill="#166534"/>
+    <text x="859.0" y="751.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">CHAPTER</text>
+    <rect x="1030.3" y="738.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="1058.1" y="750.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="847.0" y="764.0" width="247.0" height="24" fill="#f0fdf4"/>
+    <rect x="855.0" y="768.0" width="40" height="16" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>    <text x="875.0" y="779.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#6d28d9">PK,FK</text>
+    <text x="901.0" y="780.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">series_id</text>
+    <line x1="901.0" y1="782.2" x2="966.0" y2="782.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="847.0" y="788.0" width="247.0" height="24" fill="#f0fdf4"/>
+    <line x1="847.0" y1="788.0" x2="1094.0" y2="788.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="855.0" y="792.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="868.0" y="803.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="901.0" y="804.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">chapter_id</text>
+    <line x1="901.0" y1="806.2" x2="973.2" y2="806.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <line x1="847.0" y1="812.0" x2="1094.0" y2="812.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="855.0" y="816.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="868.0" y="827.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="901.0" y="828.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">volume_id</text>
+    <text x="1085.0" y="827.5" text-anchor="end" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-style="italic" fill="#64748b">NULL · w/ series_id</text>
+    <rect x="847.0" y="836.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="836.0" x2="1094.0" y2="836.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="852.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">chapter_number</text>
+    <line x1="847.0" y1="860.0" x2="1094.0" y2="860.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="876.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">language_code</text>
+    <rect x="847.0" y="884.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="884.0" x2="1094.0" y2="884.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="900.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">title</text>
+    <line x1="847.0" y1="908.0" x2="1094.0" y2="908.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="924.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">release_date</text>
+    <rect x="847.0" y="932.0" width="247.0" height="24" fill="#f8fafc"/>
+    <line x1="847.0" y1="932.0" x2="1094.0" y2="932.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="901.0" y="948.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">page_count</text>
+  </g>
+  <rect x="847.0" y="730.0" width="247.0" height="232.0" rx="8" fill="none" stroke="#86efac" stroke-width="1.4"/>
+  <clipPath id="clip_LIBRARY_ENTRY"><rect x="1232.0" y="172.0" width="239.0" height="160.0" rx="8"/></clipPath>
+  <rect x="1232.0" y="172.0" width="239.0" height="160.0" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_LIBRARY_ENTRY)">
+    <rect x="1232.0" y="172.0" width="239.0" height="34" fill="#9a3412"/>
+    <text x="1244.0" y="193.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">LIBRARY_ENTRY</text>
+    <rect x="1407.3" y="180.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="1435.1" y="192.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="1232.0" y="206.0" width="239.0" height="24" fill="#fff7ed"/>
+    <rect x="1240.0" y="210.0" width="40" height="16" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>    <text x="1260.0" y="221.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#6d28d9">PK,FK</text>
+    <text x="1286.0" y="222.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">user_id</text>
+    <line x1="1286.0" y1="224.2" x2="1336.5" y2="224.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="1232.0" y="230.0" width="239.0" height="24" fill="#fff7ed"/>
+    <line x1="1232.0" y1="230.0" x2="1471.0" y2="230.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="1240.0" y="234.0" width="40" height="16" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>    <text x="1260.0" y="245.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#6d28d9">PK,FK</text>
+    <text x="1286.0" y="246.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">series_id</text>
+    <line x1="1286.0" y1="248.2" x2="1351.0" y2="248.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <line x1="1232.0" y1="254.0" x2="1471.0" y2="254.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1286.0" y="270.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">list_status</text>
+    <rect x="1232.0" y="278.0" width="239.0" height="24" fill="#f8fafc"/>
+    <line x1="1232.0" y1="278.0" x2="1471.0" y2="278.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1286.0" y="294.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">is_favorite</text>
+    <line x1="1232.0" y1="302.0" x2="1471.0" y2="302.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1286.0" y="318.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">added_at</text>
+  </g>
+  <rect x="1232.0" y="172.0" width="239.0" height="160.0" rx="8" fill="none" stroke="#fdba74" stroke-width="1.4"/>
+  <clipPath id="clip_REVIEW"><rect x="1232.0" y="396.0" width="239.0" height="184.0" rx="8"/></clipPath>
+  <rect x="1232.0" y="396.0" width="239.0" height="184.0" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_REVIEW)">
+    <rect x="1232.0" y="396.0" width="239.0" height="34" fill="#9a3412"/>
+    <text x="1244.0" y="417.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">REVIEW</text>
+    <rect x="1407.3" y="404.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="1435.1" y="416.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="1232.0" y="430.0" width="239.0" height="24" fill="#fff7ed"/>
+    <rect x="1240.0" y="434.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="1253.0" y="445.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="1286.0" y="446.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">review_id</text>
+    <line x1="1286.0" y1="448.2" x2="1351.0" y2="448.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="1232.0" y="454.0" width="239.0" height="24" fill="#f8fafc"/>
+    <line x1="1232.0" y1="454.0" x2="1471.0" y2="454.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="1240.0" y="458.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="1253.0" y="469.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="1286.0" y="470.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">user_id</text>
+    <line x1="1232.0" y1="478.0" x2="1471.0" y2="478.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="1240.0" y="482.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="1253.0" y="493.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="1286.0" y="494.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">series_id</text>
+    <rect x="1232.0" y="502.0" width="239.0" height="24" fill="#f8fafc"/>
+    <line x1="1232.0" y1="502.0" x2="1471.0" y2="502.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1286.0" y="518.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">rating</text>
+    <line x1="1232.0" y1="526.0" x2="1471.0" y2="526.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1286.0" y="542.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">comment</text>
+    <rect x="1232.0" y="550.0" width="239.0" height="24" fill="#f8fafc"/>
+    <line x1="1232.0" y1="550.0" x2="1471.0" y2="550.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1286.0" y="566.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">created_at</text>
+  </g>
+  <rect x="1232.0" y="396.0" width="239.0" height="184.0" rx="8" fill="none" stroke="#fdba74" stroke-width="1.4"/>
+  <clipPath id="clip_SERIES_EVENT_LOG"><rect x="1232.0" y="644.0" width="239.0" height="88.0" rx="8"/></clipPath>
+  <rect x="1232.0" y="644.0" width="239.0" height="88.0" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_SERIES_EVENT_LOG)">
+    <rect x="1232.0" y="644.0" width="239.0" height="34" fill="#6b21a8"/>
+    <text x="1244.0" y="665.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">SERIES_EVENT_LOG</text>
+    <rect x="1407.3" y="652.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="1435.1" y="664.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="1232.0" y="678.0" width="239.0" height="24" fill="#faf5ff"/>
+    <rect x="1240.0" y="682.0" width="40" height="16" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>    <text x="1260.0" y="693.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#6d28d9">PK,FK</text>
+    <text x="1286.0" y="694.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">log_id</text>
+    <line x1="1286.0" y1="696.2" x2="1329.3" y2="696.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="1232.0" y="702.0" width="239.0" height="24" fill="#f8fafc"/>
+    <line x1="1232.0" y1="702.0" x2="1471.0" y2="702.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="1240.0" y="706.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="1253.0" y="717.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="1286.0" y="718.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">series_id</text>
+  </g>
+  <rect x="1232.0" y="644.0" width="239.0" height="88.0" rx="8" fill="none" stroke="#d8b4fe" stroke-width="1.4"/>
+  <clipPath id="clip_CHAPTER_READ_LOG"><rect x="1232.0" y="796.0" width="239.0" height="112.0" rx="8"/></clipPath>
+  <rect x="1232.0" y="796.0" width="239.0" height="112.0" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_CHAPTER_READ_LOG)">
+    <rect x="1232.0" y="796.0" width="239.0" height="34" fill="#6b21a8"/>
+    <text x="1244.0" y="817.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">CHAPTER_READ_LOG</text>
+    <rect x="1407.3" y="804.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="1435.1" y="816.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="1232.0" y="830.0" width="239.0" height="24" fill="#faf5ff"/>
+    <rect x="1240.0" y="834.0" width="40" height="16" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>    <text x="1260.0" y="845.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#6d28d9">PK,FK</text>
+    <text x="1286.0" y="846.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">log_id</text>
+    <line x1="1286.0" y1="848.2" x2="1329.3" y2="848.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="1232.0" y="854.0" width="239.0" height="24" fill="#f8fafc"/>
+    <line x1="1232.0" y1="854.0" x2="1471.0" y2="854.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="1240.0" y="858.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="1253.0" y="869.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="1286.0" y="870.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">series_id</text>
+    <text x="1462.0" y="869.5" text-anchor="end" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-style="italic" fill="#64748b">comp. FK</text>
+    <line x1="1232.0" y1="878.0" x2="1471.0" y2="878.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="1240.0" y="882.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="1253.0" y="893.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="1286.0" y="894.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">chapter_id</text>
+    <text x="1462.0" y="893.5" text-anchor="end" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-style="italic" fill="#64748b">comp. FK</text>
+  </g>
+  <rect x="1232.0" y="796.0" width="239.0" height="112.0" rx="8" fill="none" stroke="#d8b4fe" stroke-width="1.4"/>
+  <clipPath id="clip_ROLE"><rect x="1609.0" y="236.0" width="216.0" height="88.0" rx="8"/></clipPath>
+  <rect x="1609.0" y="236.0" width="216.0" height="88.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_ROLE)">
+    <rect x="1609.0" y="236.0" width="216.0" height="34" fill="#0f766e"/>
+    <text x="1621.0" y="257.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">ROLE</text>
+    <rect x="1761.3" y="244.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="1789.1" y="256.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="1609.0" y="270.0" width="216.0" height="24" fill="#f0fdfa"/>
+    <rect x="1617.0" y="274.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="1630.0" y="285.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="1663.0" y="286.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">role_id</text>
+    <line x1="1663.0" y1="288.2" x2="1713.5" y2="288.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="1609.0" y="294.0" width="216.0" height="24" fill="#f8fafc"/>
+    <line x1="1609.0" y1="294.0" x2="1825.0" y2="294.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1663.0" y="310.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">role_name</text>
+  </g>
+  <rect x="1609.0" y="236.0" width="216.0" height="88.0" rx="8" fill="none" stroke="#5eead4" stroke-width="1.4"/>
+  <clipPath id="clip_USER"><rect x="1609.0" y="388.0" width="216.0" height="232.0" rx="8"/></clipPath>
+  <rect x="1609.0" y="388.0" width="216.0" height="232.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_USER)">
+    <rect x="1609.0" y="388.0" width="216.0" height="34" fill="#1e3a8a"/>
+    <text x="1621.0" y="409.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">USER</text>
+    <rect x="1761.3" y="396.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="1789.1" y="408.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="1609.0" y="422.0" width="216.0" height="24" fill="#eff6ff"/>
+    <rect x="1617.0" y="426.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="1630.0" y="437.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="1663.0" y="438.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">user_id</text>
+    <line x1="1663.0" y1="440.2" x2="1713.5" y2="440.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="1609.0" y="446.0" width="216.0" height="24" fill="#f8fafc"/>
+    <line x1="1609.0" y1="446.0" x2="1825.0" y2="446.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1663.0" y="462.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">username</text>
+    <line x1="1609.0" y1="470.0" x2="1825.0" y2="470.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1663.0" y="486.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">email</text>
+    <rect x="1609.0" y="494.0" width="216.0" height="24" fill="#f8fafc"/>
+    <line x1="1609.0" y1="494.0" x2="1825.0" y2="494.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1663.0" y="510.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">password_hash</text>
+    <line x1="1609.0" y1="518.0" x2="1825.0" y2="518.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="1617.0" y="522.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="1630.0" y="533.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="1663.0" y="534.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">role_id</text>
+    <rect x="1609.0" y="542.0" width="216.0" height="24" fill="#f8fafc"/>
+    <line x1="1609.0" y1="542.0" x2="1825.0" y2="542.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1663.0" y="558.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">birth_date</text>
+    <line x1="1609.0" y1="566.0" x2="1825.0" y2="566.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1663.0" y="582.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">created_at</text>
+    <rect x="1609.0" y="590.0" width="216.0" height="24" fill="#f8fafc"/>
+    <line x1="1609.0" y1="590.0" x2="1825.0" y2="590.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1663.0" y="606.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">is_active</text>
+  </g>
+  <rect x="1609.0" y="388.0" width="216.0" height="232.0" rx="8" fill="none" stroke="#93c5fd" stroke-width="1.4"/>
+  <clipPath id="clip_READING_LOG"><rect x="1609.0" y="684.0" width="216.0" height="160.0" rx="8"/></clipPath>
+  <rect x="1609.0" y="684.0" width="216.0" height="160.0" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.4" filter="url(#tblShadow)"/>
+  <g clip-path="url(#clip_READING_LOG)">
+    <rect x="1609.0" y="684.0" width="216.0" height="34" fill="#6b21a8"/>
+    <text x="1621.0" y="705.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">READING_LOG</text>
+    <rect x="1761.3" y="692.0" width="55.7" height="18" rx="9" fill="#dcfce7"/>    <text x="1789.1" y="704.5" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">BCNF ✓</text>
+    <rect x="1609.0" y="718.0" width="216.0" height="24" fill="#faf5ff"/>
+    <rect x="1617.0" y="722.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>    <text x="1630.0" y="733.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">PK</text>
+    <text x="1663.0" y="734.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">log_id</text>
+    <line x1="1663.0" y1="736.2" x2="1706.3" y2="736.2" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="1609.0" y="742.0" width="216.0" height="24" fill="#f8fafc"/>
+    <line x1="1609.0" y1="742.0" x2="1825.0" y2="742.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <rect x="1617.0" y="746.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>    <text x="1630.0" y="757.0" text-anchor="middle" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">FK</text>
+    <text x="1663.0" y="758.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">user_id</text>
+    <line x1="1609.0" y1="766.0" x2="1825.0" y2="766.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1663.0" y="782.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">log_type</text>
+    <rect x="1609.0" y="790.0" width="216.0" height="24" fill="#f8fafc"/>
+    <line x1="1609.0" y1="790.0" x2="1825.0" y2="790.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1663.0" y="806.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">logged_at</text>
+    <line x1="1609.0" y1="814.0" x2="1825.0" y2="814.0" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="1663.0" y="830.0" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="11.5" fill="#334155">note</text>
+  </g>
+  <rect x="1609.0" y="684.0" width="216.0" height="160.0" rx="8" fill="none" stroke="#d8b4fe" stroke-width="1.4"/>
+</g>
+<g id="ports">
+  <circle cx="446.0" cy="384.4" r="3.4" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+  <circle cx="308.0" cy="454.0" r="2.8" fill="#0891b2"/>
+  <circle cx="446.0" cy="614.0" r="3.4" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+  <circle cx="446.0" cy="929.3" r="3.4" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+  <circle cx="308.0" cy="630.0" r="2.8" fill="#d97706"/>
+  <circle cx="446.0" cy="771.6" r="3.4" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+  <circle cx="446.0" cy="542.0" r="2.8" fill="#ea580c"/>
+  <circle cx="847.0" cy="260.0" r="3.4" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+  <circle cx="709.0" cy="178.7" r="2.8" fill="#4f46e5"/>
+  <circle cx="847.0" cy="284.0" r="3.4" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+  <circle cx="709.0" cy="336.4" r="2.8" fill="#0284c7"/>
+  <circle cx="709.0" cy="747.6" r="3.4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="847.0" cy="164.0" r="2.8" fill="#2563eb"/>
+  <circle cx="709.0" cy="905.3" r="3.4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="847.0" cy="566.0" r="3.4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="847.0" cy="776.0" r="3.4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="847.0" cy="824.0" r="3.4" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+  <circle cx="847.0" cy="590.0" r="2.8" fill="#15803d"/>
+  <circle cx="1232.0" cy="242.0" r="3.4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="1094.0" cy="164.0" r="2.8" fill="#2563eb"/>
+  <circle cx="1232.0" cy="490.0" r="3.4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="1232.0" cy="714.0" r="3.4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="1232.0" cy="866.0" r="3.4" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <circle cx="1094.0" cy="776.0" r="2.8" fill="#0d9488"/>
+  <circle cx="1232.0" cy="890.0" r="3.4" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <circle cx="1094.0" cy="800.0" r="2.8" fill="#0d9488"/>
+  <circle cx="1471.0" cy="218.0" r="3.4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <circle cx="1609.0" cy="434.0" r="2.8" fill="#7c3aed"/>
+  <circle cx="1471.0" cy="466.0" r="3.4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <circle cx="1471.0" cy="690.0" r="3.4" fill="#ffffff" stroke="#be185d" stroke-width="1.8"/>
+  <circle cx="1609.0" cy="730.0" r="2.8" fill="#be185d"/>
+  <circle cx="1471.0" cy="842.0" r="3.4" fill="#ffffff" stroke="#be185d" stroke-width="1.8"/>
+  <circle cx="1825.0" cy="530.0" r="3.4" fill="#ffffff" stroke="#9333ea" stroke-width="1.8"/>
+  <circle cx="1825.0" cy="282.0" r="2.8" fill="#9333ea"/>
+  <circle cx="1825.0" cy="754.0" r="3.4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <circle cx="1825.0" cy="434.0" r="2.8" fill="#7c3aed"/>
+</g>
+<rect x="0" y="998.0" width="1925" height="40" fill="#ffffff"/>
+<line x1="0" y1="998.0" x2="1925" y2="998.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="32" y="1022.5" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-style="italic" fill="#64748b">In EER_Diagram.svg, VOLUME(series_id, volume_id) and CHAPTER(series_id, chapter_id) use composite PKs, so CHAPTER&#x27;s (series_id, volume_id) FK has no non-superkey FD (3NF = BCNF).</text>
+<text x="1893.0" y="1022.5" text-anchor="end" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11" fill="#94a3b8">17 Tables · 22 Foreign Key Links · Source: EER_Diagram.svg</text>
+</svg>
